@@ -4,28 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Auto Finance Calculator: Estimate Car Loan Payments & Total Cost</title>
-    <meta name="description" content="Use our free auto finance calculator to quickly estimate monthly car loan payments, total interest, and vehicle cost with taxes, down payment, and trade-in value.">
+    <meta name="description" content="Use our free auto finance calculator to quickly estimate your monthly car loan payments, total interest, and total vehicle cost based on price, down payment, interest rate, and term.">
     
-    <!-- OpenGraph Tags -->
-    <meta property="og:title" content="Auto Finance Calculator - Estimate Your Car Loan & Payments">
-    <meta property="og:description" content="Calculate monthly car loan payments instantly. Factor in vehicle price, interest rate, loan term, down payment, taxes, and fees.">
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Auto Finance Calculator: Estimate Car Loan Payments">
+    <meta property="og:description" content="Calculate monthly car payments, interest charges, and loan terms easily with our free auto finance calculator tool.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://example.com/finance-calculator-auto.html">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://example.com/finance-calculator-auto.html">
+
+    <!-- Schema.org FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is my monthly auto loan payment calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your monthly payment is calculated using the principal loan amount (vehicle price minus down payment and trade-in value), the annual interest rate divided by 12 months, and the total number of monthly payments (loan term in years multiplied by 12)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this auto finance calculator include sales tax and fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can include estimated sales tax, documentation fees, and registration costs directly into the vehicle price input field to get a more accurate total loan amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I make a larger down payment on a car?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, making a larger down payment reduces the total amount you need to borrow, which lowers your monthly payment and significantly reduces the total interest paid over the life of the loan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a shorter or longer loan term better?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shorter loan terms (like 36 or 48 months) come with higher monthly payments but much lower overall interest costs. Longer terms (like 72 or 84 months) lower your monthly payment but increase total interest paid and risk negative equity."
+          }
+        }
+      ]
+    }
+    </script>
 
     <style>
         :root {
             --primary: #1a73e8;
             --primary-dark: #1557b0;
-            --bg-color: #f8f9fa;
-            --card-bg: #ffffff;
+            --surface: #ffffff;
+            --background: #f8f9fa;
             --text-main: #202124;
-            --text-muted: #5f6368;
-            --border-color: #dadce0;
-            --error-color: #d93025;
-            --success-bg: #e8f0fe;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --error: #d93025;
+            --success: #137333;
+            --success-bg: #e6f4ea;
             --radius: 8px;
             --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
         }
@@ -34,11 +74,11 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: var(--bg-color);
+            background-color: var(--background);
             color: var(--text-main);
             line-height: 1.5;
             padding: 20px;
@@ -59,6 +99,7 @@
             text-decoration: none;
             font-weight: 500;
             margin-bottom: 12px;
+            font-size: 0.95rem;
         }
 
         .back-link:hover {
@@ -66,22 +107,21 @@
         }
 
         h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
+            font-size: 1.8rem;
             color: var(--text-main);
             margin-bottom: 8px;
         }
 
         .subtitle {
-            color: var(--text-muted);
+            color: var(--text-secondary);
             font-size: 1rem;
         }
 
         .tool-card {
-            background: var(--card-bg);
+            background: var(--surface);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            padding: 24px;
+            padding: 28px;
             margin-bottom: 24px;
         }
 
@@ -91,50 +131,63 @@
             gap: 20px;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 650px) {
             .grid-2 {
                 grid-template-columns: 1fr;
             }
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
-            font-size: 0.875rem;
-            font-weight: 600;
+            font-weight: 500;
+            font-size: 0.9rem;
             margin-bottom: 6px;
             color: var(--text-main);
         }
 
-        .input-with-prefix {
+        .input-wrapper {
             position: relative;
             display: flex;
             align-items: center;
         }
 
-        .prefix {
+        .input-prefix, .input-suffix {
             position: absolute;
-            left: 12px;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             font-size: 0.95rem;
+            pointer-events: none;
+        }
+
+        .input-prefix {
+            left: 12px;
+        }
+
+        .input-suffix {
+            right: 12px;
         }
 
         input[type="number"], select {
             width: 100%;
             padding: 10px 12px;
             font-size: 1rem;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
             outline: none;
             transition: border-color 0.2s;
-            background-color: #fff;
+            background: #fff;
+            color: var(--text-main);
         }
 
-        .input-with-prefix input {
+        .has-prefix input {
             padding-left: 28px;
+        }
+
+        .has-suffix input {
+            padding-right: 28px;
         }
 
         input[type="number"]:focus, select:focus {
@@ -143,8 +196,8 @@
         }
 
         .error-message {
-            color: var(--error-color);
-            font-size: 0.75rem;
+            color: var(--error);
+            font-size: 0.8rem;
             margin-top: 4px;
             display: none;
         }
@@ -157,18 +210,18 @@
 
         button {
             flex: 1;
-            padding: 12px;
+            padding: 12px 20px;
             font-size: 1rem;
-            font-weight: 600;
+            font-weight: 500;
             border-radius: var(--radius);
-            border: none;
             cursor: pointer;
+            border: none;
             transition: background-color 0.2s;
         }
 
         .btn-primary {
             background-color: var(--primary);
-            color: #white;
+            color: white;
         }
 
         .btn-primary:hover {
@@ -177,16 +230,17 @@
 
         .btn-secondary {
             background-color: #f1f3f4;
-            color: var(--text-muted);
+            color: var(--text-secondary);
         }
 
         .btn-secondary:hover {
             background-color: #e8eaed;
+            color: var(--text-main);
         }
 
         .results-container {
-            margin-top: 24px;
-            border-top: 1px solid var(--border-color);
+            margin-top: 32px;
+            border-top: 1px solid var(--border);
             padding-top: 24px;
             display: none;
         }
@@ -195,173 +249,170 @@
             display: block;
         }
 
-        .monthly-payment-box {
-            background-color: var(--success-bg);
+        .highlight-box {
+            background: var(--success-bg);
             border-radius: var(--radius);
             padding: 20px;
             text-align: center;
             margin-bottom: 20px;
         }
 
-        .monthly-payment-title {
-            font-size: 0.875rem;
-            color: var(--text-muted);
+        .highlight-box .label {
+            font-size: 0.9rem;
+            color: var(--success);
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-weight: 600;
             margin-bottom: 4px;
         }
 
-        .monthly-payment-value {
-            font-size: 2.25rem;
+        .highlight-box .value {
+            font-size: 2.2rem;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--success);
         }
 
         .breakdown-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
+            text-align: center;
+        }
+
+        @media (max-width: 650px) {
+            .breakdown-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         .breakdown-item {
-            background: #f8f9fa;
-            padding: 12px 16px;
+            background: var(--background);
+            padding: 14px;
             border-radius: var(--radius);
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--border);
         }
 
-        .breakdown-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 2px;
+        .breakdown-item .b-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
         }
 
-        .breakdown-value {
+        .breakdown-item .b-value {
             font-size: 1.1rem;
             font-weight: 600;
             color: var(--text-main);
         }
 
+        /* Ad Slots styling */
+        .ad-slot {
+            background: #eef2f5;
+            border: 2px dashed #cbd5e1;
+            border-radius: var(--radius);
+            padding: 16px;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Guide Section */
         .guide-section {
-            background: var(--card-bg);
+            background: var(--surface);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            padding: 24px;
-            margin-bottom: 24px;
+            padding: 28px;
+            margin-bottom: 40px;
         }
 
         .guide-section h2 {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             margin-bottom: 12px;
             color: var(--text-main);
         }
 
         .guide-section h3 {
-            font-size: 1.05rem;
-            margin-top: 16px;
-            margin-bottom: 6px;
+            font-size: 1.1rem;
+            margin-top: 18px;
+            margin-bottom: 8px;
             color: var(--text-main);
         }
 
-        .guide-section p, .guide-section ul {
-            font-size: 0.95rem;
-            color: var(--text-muted);
+        .guide-section p {
+            color: var(--text-secondary);
             margin-bottom: 12px;
+            font-size: 0.95rem;
         }
 
         .guide-section ul {
-            padding-left: 20px;
+            margin-left: 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
         }
 
         .guide-section li {
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         footer {
             text-align: center;
+            color: var(--text-secondary);
             font-size: 0.85rem;
-            color: var(--text-muted);
-            padding: 20px 0;
+            padding-bottom: 20px;
         }
     </style>
-
-    <!-- JSON-LD FAQPage Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How is my monthly car loan payment calculated?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your monthly car loan payment is calculated using the principal loan amount (vehicle price minus down payment and trade-in, plus taxes and fees), the monthly interest rate (annual rate divided by 12), and the total number of monthly payments (loan term in years multiplied by 12)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Should I factor in sales tax and fees?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Dealerships typically assess state/local sales tax, documentation fees, and registration costs based on the vehicle purchase price. Including them gives you a realistic picture of your total financed amount."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does a larger down payment help?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A larger down payment reduces the total amount you need to borrow. This directly lowers your monthly payment and decreases the overall interest you will pay over the life of the loan."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it better to choose a shorter loan term?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Shorter loan terms (e.g., 36 or 48 months) feature higher monthly payments but significantly lower total interest charges. Longer terms (e.g., 72 or 84 months) lower your monthly payment but increase total loan costs."
-          }
-        }
-      ]
-    }
-    </script>
 </head>
 <body>
 
     <div class="container">
         <header>
-            <a href="/index.html" class="back-link">&larr; Back to All Tools</a>
+            <a href="/index.html" class="back-link">← Back to All Tools</a>
             <h1>Auto Finance Calculator</h1>
-            <p class="subtitle">Estimate your monthly car payments, total loan cost, and interest instantly.</p>
+            <p class="subtitle">Accurately calculate your monthly car payments, total interest, and overall loan costs.</p>
         </header>
 
         
-        <div id="ad-slot-top" style="margin-bottom: 20px; text-align: center;"></div>
+        <div class="ad-slot">Advertisement / Sponsored Placeholder (Top)</div>
 
         <main class="tool-card">
             <form id="autoFinanceForm" novalidate>
                 <div class="grid-2">
                     <div class="form-group">
                         <label for="carPrice">Vehicle Price ($)</label>
-                        <div class="input-with-prefix">
-                            <span class="prefix">$</span>
-                            <input type="number" id="carPrice" value="32000" min="0" step="100" required>
+                        <div class="input-wrapper has-prefix">
+                            <span class="input-prefix">$</span>
+                            <input type="number" id="carPrice" value="32000" min="100" max="10000000" step="100" required>
                         </div>
                         <div class="error-message" id="err-carPrice">Please enter a valid vehicle price.</div>
                     </div>
 
                     <div class="form-group">
-                        <label for="interestRate">Interest Rate (APR %)</label>
-                        <input type="number" id="interestRate" value="5.5" min="0" max="100" step="0.1" required>
-                        <div class="error-message" id="err-interestRate">Please enter a valid interest rate (0-100%).</div>
+                        <label for="downPayment">Down Payment ($)</label>
+                        <div class="input-wrapper has-prefix">
+                            <span class="input-prefix">$</span>
+                            <input type="number" id="downPayment" value="5000" min="0" max="10000000" step="100" required>
+                        </div>
+                        <div class="error-message" id="err-downPayment">Down payment cannot exceed vehicle price.</div>
                     </div>
                 </div>
 
                 <div class="grid-2">
                     <div class="form-group">
-                        <label for="loanTerm">Loan Term (Months)</label>
+                        <label for="interestRate">Interest Rate (APR %)</label>
+                        <div class="input-wrapper has-suffix">
+                            <input type="number" id="interestRate" value="5.5" min="0" max="100" step="0.1" required>
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <div class="error-message" id="err-interestRate">Please enter a valid interest rate (0-100%).</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanTerm">Loan Term</label>
                         <select id="loanTerm">
+                            <option value="12">12 Months (1 Year)</option>
                             <option value="24">24 Months (2 Years)</option>
                             <option value="36">36 Months (3 Years)</option>
                             <option value="48">48 Months (4 Years)</option>
@@ -370,115 +421,85 @@
                             <option value="84">84 Months (7 Years)</option>
                         </select>
                     </div>
-
-                    <div class="form-group">
-                        <label for="downPayment">Down Payment ($)</label>
-                        <div class="input-with-prefix">
-                            <span class="prefix">$</span>
-                            <input type="number" id="downPayment" value="5000" min="0" step="100">
-                        </div>
-                        <div class="error-message" id="err-downPayment">Down payment cannot exceed vehicle price.</div>
-                    </div>
-                </div>
-
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label for="tradeIn">Trade-in Value ($)</label>
-                        <div class="input-with-prefix">
-                            <span class="prefix">$</span>
-                            <input type="number" id="tradeIn" value="2000" min="0" step="100">
-                        </div>
-                        <div class="error-message" id="err-tradeIn">Please enter a valid trade-in value.</div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="salesTax">Sales Tax (%)</label>
-                        <input type="number" id="salesTax" value="6.0" min="0" max="25" step="0.1">
-                        <div class="error-message" id="err-salesTax">Please enter a valid tax percentage.</div>
-                    </div>
-                </div>
-
-                <div class="grid-2">
-                    <div class="form-group">
-                        <label for="fees">Estimated Fees ($)</label>
-                        <div class="input-with-prefix">
-                            <span class="prefix">$</span>
-                            <input type="number" id="fees" value="500" min="0" step="50">
-                        </div>
-                        <div class="error-message" id="err-fees">Please enter valid dealer/registration fees.</div>
-                    </div>
                 </div>
 
                 <div class="btn-group">
-                    <button type="button" id="calcBtn" class="btn-primary">Calculate Payment</button>
+                    <button type="submit" class="btn-primary">Calculate Payment</button>
                     <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
                 </div>
             </form>
 
-            <div id="resultsContainer" class="results-container">
-                <div class="monthly-payment-box">
-                    <div class="monthly-payment-title">Estimated Monthly Payment</div>
-                    <div class="monthly-payment-value" id="resMonthlyPayment">$0.00</div>
+            <div class="results-container" id="resultsContainer">
+                <div class="highlight-box">
+                    <div class="label">Estimated Monthly Payment</div>
+                    <div class="value" id="resMonthlyPayment">$0.00</div>
                 </div>
 
                 <div class="breakdown-grid">
                     <div class="breakdown-item">
-                        <div class="breakdown-label">Total Loan Amount</div>
-                        <div class="breakdown-value" id="resLoanAmount">$0.00</div>
+                        <div class="b-label">Loan Amount</div>
+                        <div class="b-value" id="resLoanAmount">$0.00</div>
                     </div>
                     <div class="breakdown-item">
-                        <div class="breakdown-label">Total Interest Paid</div>
-                        <div class="breakdown-value" id="resTotalInterest">$0.00</div>
+                        <div class="b-label">Total Interest</div>
+                        <div class="b-value" id="resTotalInterest">$0.00</div>
                     </div>
                     <div class="breakdown-item">
-                        <div class="breakdown-label">Estimated Tax & Fees</div>
-                        <div class="breakdown-value" id="resTaxFees">$0.00</div>
-                    </div>
-                    <div class="breakdown-item">
-                        <div class="breakdown-label">Total Vehicle Cost</div>
-                        <div class="breakdown-value" id="resTotalCost">$0.00</div>
+                        <div class="b-label">Total Cost</div>
+                        <div class="b-value" id="resTotalCost">$0.00</div>
                     </div>
                 </div>
             </div>
         </main>
 
         
-        <div id="ad-slot-bottom" style="margin-bottom: 24px; text-align: center;"></div>
+        <div class="ad-slot">Advertisement / Sponsored Placeholder (Bottom)</div>
 
         <section class="guide-section">
-            <h2>Complete Guide to Auto Financing & Car Loan Calculations</h2>
-            <p>Buying a car is one of the biggest financial commitments you will make. Using an auto finance calculator empowers you to compare different down payments, loan terms, and interest rates before stepping into a dealership, ensuring you stay well within your budget.</p>
-            
-            <h3>How the Auto Finance Formula Works</h3>
-            <p>The standard formula used to determine a fixed monthly car payment is:</p>
-            <p><strong>M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1]</strong></p>
+            <h2>How to Use the Auto Finance Calculator</h2>
+            <p>Our auto finance calculator helps you plan your car purchase by estimating your monthly payment and overall financing costs. Adjust the vehicle price, your cash down payment, estimated APR, and repayment term to see how different financing scenarios impact your monthly budget.</p>
+
+            <h3>The Car Loan Formula</h3>
+            <p>Car loans are typically amortized fixed-rate loans. The monthly payment ($M$) is calculated using the following standard mathematical formula:</p>
+            <p><strong>$M = P \frac{r(1 + r)^n}{(1 + r)^n - 1}$</strong></p>
             <ul>
-                <li><strong>M</strong> = Total monthly payment</li>
-                <li><strong>P</strong> = Principal loan amount (Purchase price - down payment - trade-in + taxes + fees)</li>
-                <li><strong>i</strong> = Monthly interest rate (Annual percentage rate divided by 12 months)</li>
-                <li><strong>n</strong> = Total number of months (Loan term in years multiplied by 12)</li>
+                <li><strong>$P$</strong> = Principal loan amount (Vehicle Price minus Down Payment)</li>
+                <li><strong>$r$</strong> = Monthly interest rate (Annual percentage rate divided by 12)</li>
+                <li><strong>$n$</strong> = Total number of monthly payments (Loan term in years × 12)</li>
             </ul>
 
-            <h3>Tips for Securing the Best Car Loan</h3>
+            <h3>Smart Tips for Auto Financing</h3>
             <ul>
-                <li><strong>Check Your Credit Score:</strong> Lenders offer their lowest interest rates to buyers with prime credit scores (740 and above). Review your credit report for errors ahead of time.</li>
-                <li><strong>Save for a Larger Down Payment:</strong> Putting down 15% to 20% lowers your monthly obligation and protects you from being "upside down" (owing more than the car is worth).</li>
-                <li><strong>Keep Loan Terms Short:</strong> While 72- or 84-month loans reduce your monthly payment, you end up paying significantly more in cumulative interest. Aim for 48 to 60 months when feasible.</li>
-                <li><strong>Get Pre-Approved:</strong> Securing financing through your bank or credit union before visiting a dealership gives you strong leverage during price negotiations.</li>
+                <li><strong>Boost Your Down Payment:</strong> Putting more money down upfront reduces your principal loan balance, which directly lowers your monthly payment and decreases the total interest accrued over time.</li>
+                <li><strong>Check Your Credit Score:</strong> Lenders offer the best interest rates to borrowers with excellent credit scores. Check your report before shopping to secure a lower APR.</li>
+                <li><strong>Balance Loan Terms:</strong> While an 84-month loan lowers your monthly installment, it dramatically increases the total interest paid and puts you at risk of "negative equity" (owing more than the car is worth).</li>
             </ul>
         </section>
 
         <footer>
-            &copy; 2025 Auto Finance Calculator Tool. All rights reserved.
+            <p>&copy; 2025 Auto Finance Calculator Tool. All rights reserved.</p>
         </footer>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const calcBtn = document.getElementById('calcBtn');
-            const resetBtn = document.getElementById('resetBtn');
+        document.addEventListener('DOMContentLoaded', function () {
             const form = document.getElementById('autoFinanceForm');
+            const resetBtn = document.getElementById('resetBtn');
             const resultsContainer = document.getElementById('resultsContainer');
+
+            const carPriceInput = document.getElementById('carPrice');
+            const downPaymentInput = document.getElementById('downPayment');
+            const interestRateInput = document.getElementById('interestRate');
+            const loanTermSelect = document.getElementById('loanTerm');
+
+            const resMonthlyPayment = document.getElementById('resMonthlyPayment');
+            const resLoanAmount = document.getElementById('resLoanAmount');
+            const resTotalInterest = document.getElementById('resTotalInterest');
+            const resTotalCost = document.getElementById('resTotalCost');
+
+            const errCarPrice = document.getElementById('err-carPrice');
+            const errDownPayment = document.getElementById('err-downPayment');
+            const errInterestRate = document.getElementById('err-interestRate');
 
             function formatCurrency(amount) {
                 return new Intl.NumberFormat('en-US', {
@@ -489,34 +510,37 @@
                 }).format(amount);
             }
 
-            function validateAndCalculate() {
+            function calculateLoan() {
                 // Clear previous errors
-                document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
-                
-                const carPrice = parseFloat(document.getElementById('carPrice').value);
-                const interestRate = parseFloat(document.getElementById('interestRate').value);
-                const loanTerm = parseInt(document.getElementById('loanTerm').value);
-                const downPayment = parseFloat(document.getElementById('downPayment').value) || 0;
-                const tradeIn = parseFloat(document.getElementById('tradeIn').value) || 0;
-                const salesTaxRate = parseFloat(document.getElementById('salesTax').value) || 0;
-                const fees = parseFloat(document.getElementById('fees').value) || 0;
+                errCarPrice.style.display = 'none';
+                errDownPayment.style.display = 'none';
+                errInterestRate.style.display = 'none';
+
+                const price = parseFloat(carPriceInput.value);
+                const down = parseFloat(downPaymentInput.value);
+                const rate = parseFloat(interestRateInput.value);
+                const months = parseInt(loanTermSelect.value, 10);
 
                 let isValid = true;
 
-                if (isNaN(carPrice) || carPrice < 0) {
-                    document.getElementById('err-carPrice').style.display = 'block';
+                if (isNaN(price) || price <= 0) {
+                    errCarPrice.style.display = 'block';
                     isValid = false;
                 }
-                if (isNaN(interestRate) || interestRate < 0 || interestRate > 100) {
-                    document.getElementById('err-interestRate').style.display = 'block';
+
+                if (isNaN(down) || down < 0) {
+                    errDownPayment.style.display = 'block';
                     isValid = false;
                 }
-                if (downPayment + tradeIn > carPrice + fees) {
-                    document.getElementById('err-downPayment').style.display = 'block';
+
+                if (down > price) {
+                    errDownPayment.textContent = "Down payment cannot exceed vehicle price.";
+                    errDownPayment.style.display = 'block';
                     isValid = false;
                 }
-                if (isNaN(salesTaxRate) || salesTaxRate < 0 || salesTaxRate > 25) {
-                    document.getElementById('err-salesTax').style.display = 'block';
+
+                if (isNaN(rate) || rate < 0 || rate > 100) {
+                    errInterestRate.style.display = 'block';
                     isValid = false;
                 }
 
@@ -525,55 +549,55 @@
                     return;
                 }
 
-                // Calculation logic
-                const taxAmount = carPrice * (salesTaxRate / 100);
-                const totalPrincipal = (carPrice + taxAmount + fees) - (downPayment + tradeIn);
+                const loanAmount = price - down;
 
                 let monthlyPayment = 0;
                 let totalInterest = 0;
+                let totalCost = 0;
 
-                if (totalPrincipal > 0) {
-                    if (interestRate === 0) {
-                        monthlyPayment = totalPrincipal / loanTerm;
-                        totalInterest = 0;
-                    } else {
-                        const monthlyRate = (interestRate / 100) / 12;
-                        monthlyPayment = (totalPrincipal * monthlyRate * Math.pow(1 + monthlyRate, loanTerm)) / (Math.pow(1 + monthlyRate, loanTerm) - 1);
-                        totalInterest = (monthlyPayment * loanTerm) - totalPrincipal;
-                    }
+                if (loanAmount <= 0) {
+                    monthlyPayment = 0;
+                    totalInterest = 0;
+                    totalCost = price;
+                } else if (rate === 0) {
+                    monthlyPayment = loanAmount / months;
+                    totalInterest = 0;
+                    totalCost = price;
+                } else {
+                    const monthlyRate = (rate / 100) / 12;
+                    monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+                    totalInterest = (monthlyPayment * months) - loanAmount;
+                    totalCost = down + loanAmount + totalInterest;
                 }
 
-                const totalTaxAndFees = taxAmount + fees;
-                const totalVehicleCost = totalPrincipal + totalInterest + downPayment + tradeIn;
-
-                // Populate results
-                document.getElementById('resMonthlyPayment').textContent = formatCurrency(monthlyPayment);
-                document.getElementById('resLoanAmount').textContent = formatCurrency(totalPrincipal > 0 ? totalPrincipal : 0);
-                document.getElementById('resTotalInterest').textContent = formatCurrency(totalInterest);
-                document.getElementById('resTaxFees').textContent = formatCurrency(totalTaxAndFees);
-                document.getElementById('resTotalCost').textContent = formatCurrency(totalVehicleCost);
+                // Render results
+                resMonthlyPayment.textContent = formatCurrency(monthlyPayment);
+                resLoanAmount.textContent = formatCurrency(loanAmount);
+                resTotalInterest.textContent = formatCurrency(totalInterest);
+                resTotalCost.textContent = formatCurrency(totalCost);
 
                 resultsContainer.classList.add('visible');
             }
 
-            calcBtn.addEventListener('click', validateAndCalculate);
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                calculateLoan();
+            });
 
-            resetBtn.addEventListener('click', function() {
-                form.reset();
-                document.getElementById('carPrice').value = '32000';
-                document.getElementById('interestRate').value = '5.5';
-                document.getElementById('loanTerm').value = '60';
-                document.getElementById('downPayment').value = '5000';
-                document.getElementById('tradeIn').value = '2000';
-                document.getElementById('salesTax').value = '6.0';
-                document.getElementById('fees').value = '500';
-                
-                document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+            resetBtn.addEventListener('click', function () {
+                carPriceInput.value = '32000';
+                downPaymentInput.value = '5000';
+                interestRateInput.value = '5.5';
+                loanTermSelect.value = '60';
+
+                errCarPrice.style.display = 'none';
+                errDownPayment.style.display = 'none';
+                errInterestRate.style.display = 'none';
                 resultsContainer.classList.remove('visible');
             });
 
-            // Run initial calculation on page load to display instant metrics
-            validateAndCalculate();
+            // Auto-calculate on initial load
+            calculateLoan();
         });
     </script>
 </body>
