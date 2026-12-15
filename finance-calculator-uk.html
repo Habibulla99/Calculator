@@ -1,20 +1,18 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UK Finance Calculator - Loan, Car Finance & Personal Finance Estimator</title>
-    <meta name="description" content="Free UK finance calculator to estimate monthly loan repayments, total interest, and total cost of borrowing. Accurate calculations for personal loans, car finance, and debt in GBP (£).">
+    <title>UK Finance Calculator - Loan & Car Finance Repayment Estimator</title>
+    <meta name="description" content="Free UK finance calculator. Accurately calculate monthly repayments, total interest, and overall costs for personal loans, car finance, and HP deals in the UK.">
     
-    <!-- Open Graph Metadata -->
-    <meta property="og:title" content="UK Finance Calculator - Loan & Repayment Estimator">
-    <meta property="og:description" content="Calculate monthly repayments, interest, and total cost for UK loans and finance agreements. Fast, free, and easy to use.">
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="UK Finance Calculator - Loan & Car Finance Repayment Estimator">
+    <meta property="og:description" content="Calculate monthly loan and car finance repayments easily with our free UK finance calculator. Includes APR calculations and amortization breakdown.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://example.com/finance-calculator-uk.html">
-    
-    <link rel="canonical" href="https://example.com/finance-calculator-uk.html">
 
-    <!-- Schema Markup: FAQPage -->
+    <!-- Schema.org FAQPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -25,31 +23,31 @@
           "name": "How does this UK finance calculator work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "This calculator uses standard UK amortization formulas to determine your fixed monthly repayments based on the principal loan amount, annual interest rate (APR), and the loan term in months or years."
+            "text": "This calculator takes your loan amount, annual interest rate (APR), and loan term in months to compute your fixed monthly repayments, total interest payable, and total overall cost of borrowing."
           }
         },
         {
           "@type": "Question",
-          "name": "What does APR mean in UK finance?",
+          "name": "Can I use this for UK car finance agreements?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "APR stands for Annual Percentage Rate. It reflects the true yearly cost of a loan, factoring in both the interest rate and any mandatory upfront or ongoing fees charged by the lender."
+            "text": "Yes, it works effectively for standard Personal Loans and Hire Purchase (HP) car finance agreements where you make equal monthly repayments over a fixed term."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I use this calculator for car finance in the UK?",
+          "name": "What is APR in UK finance?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. While car finance often includes options like Personal Contract Purchase (PCP) with balloon payments, this tool gives you an accurate baseline for traditional Personal Contract Hire (PCH) or Hire Purchase (HP) fixed monthly instalments."
+            "text": "APR stands for Annual Percentage Rate. It includes the interest rate and any mandatory fees charged by the lender, giving you a clear picture of the yearly cost of borrowing."
           }
         },
         {
-          "@type": "Question",
-          "name": "Are the calculated figures guaranteed by UK lenders?",
+          "@type": "Question" ,
+          "name": "Are the calculated figures guaranteed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The figures provided are estimates for planning and comparison purposes. Actual offers from UK financial institutions depend on your credit score, personal financial history, and status."
+            "text": "The results are close estimates based on standard amortization formulas. Actual lender quotes may vary depending on your credit score and exact terms."
           }
         }
       ]
@@ -60,16 +58,13 @@
         :root {
             --primary: #1a73e8;
             --primary-dark: #1557b0;
-            --surface: #ffffff;
-            --background: #f8f9fa;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
             --text-main: #202124;
-            --text-muted: #5f6368;
-            --border: #dadce0;
-            --error: #d93025;
-            --success-bg: #e6f4ea;
-            --success-text: #137333;
-            --radius: 8px;
-            --shadow: 0 1px 3px rgba(0,0,0,0.1);
+            --text-secondary: #5f6368;
+            --border-color: #dadce0;
+            --radius: 12px;
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
         }
 
         * {
@@ -80,7 +75,7 @@
         }
 
         body {
-            background-color: var(--background);
+            background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
             padding: 20px;
@@ -100,30 +95,32 @@
             color: var(--primary);
             text-decoration: none;
             font-weight: 500;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
+            transition: color 0.2s;
         }
 
         .back-link:hover {
+            color: var(--primary-dark);
             text-decoration: underline;
         }
 
         h1 {
             font-size: 1.8rem;
             color: var(--text-main);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .subtitle {
-            color: var(--text-muted);
-            font-size: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
         }
 
+        /* Tool Card */
         .tool-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--card-bg);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            padding: 28px;
+            padding: 32px;
             margin-bottom: 24px;
         }
 
@@ -144,12 +141,18 @@
         }
 
         .form-group.full-width {
-            grid-column: 1 / -1;
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .form-group.full-width {
+                grid-column: span 1;
+            }
         }
 
         label {
             display: block;
-            font-weight: 500;
+            font-weight: 600;
             font-size: 0.9rem;
             margin-bottom: 8px;
             color: var(--text-main);
@@ -163,46 +166,47 @@
 
         .prefix, .suffix {
             position: absolute;
-            color: var(--text-muted);
+            color: var(--text-secondary);
+            font-weight: 500;
             font-size: 0.95rem;
             pointer-events: none;
         }
 
         .prefix {
-            left: 12px;
+            left: 14px;
         }
 
         .suffix {
-            right: 12px;
+            right: 14px;
         }
 
-        input[type="number"], select {
+        input {
             width: 100%;
-            padding: 12px;
+            padding: 12px 14px;
             font-size: 1rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            background: var(--surface);
-            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+            color: var(--text-main);
         }
 
         input.has-prefix {
-            padding-left: 30px;
+            padding-left: 32px;
         }
 
         input.has-suffix {
-            padding-right: 40px;
+            padding-right: 36px;
         }
 
-        input:focus, select:focus {
+        input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
         }
 
         .error-msg {
-            color: var(--error);
+            color: #d93025;
             font-size: 0.8rem;
             margin-top: 4px;
             display: none;
@@ -211,132 +215,124 @@
         .btn-container {
             display: flex;
             gap: 12px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         button {
-            padding: 12px 24px;
+            flex: 1;
+            padding: 14px 20px;
             font-size: 1rem;
-            font-weight: 500;
-            border-radius: var(--radius);
-            cursor: pointer;
+            font-weight: 600;
             border: none;
-            transition: background 0.2s;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
         }
 
         .btn-primary {
-            background: var(--primary);
-            color: white;
-            flex: 2;
+            background-color: var(--primary);
+            color: #fff;
         }
 
         .btn-primary:hover {
-            background: var(--primary-dark);
+            background-color: var(--primary-dark);
         }
 
         .btn-secondary {
-            background: #f1f3f4;
-            color: var(--text-muted);
-            flex: 1;
+            background-color: #f1f3f4;
+            color: var(--text-secondary);
         }
 
         .btn-secondary:hover {
-            background: #e8eaed;
+            background-color: #e8eaed;
+            color: var(--text-main);
         }
 
         /* Results Display */
         .results-container {
-            margin-top: 28px;
-            border-top: 1px solid var(--border);
+            margin-top: 32px;
+            border-top: 1px solid var(--border-color);
             padding-top: 24px;
             display: none;
         }
 
-        .results-container.visible {
-            display: block;
-        }
-
-        .monthly-highlight {
-            background: var(--success-bg);
-            color: var(--success-text);
-            padding: 20px;
-            border-radius: var(--radius);
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .monthly-highlight .label {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 4px;
-        }
-
-        .monthly-highlight .amount {
-            font-size: 2.2rem;
-            font-weight: 700;
-        }
-
-        .breakdown-grid {
+        .results-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
+            margin-bottom: 24px;
         }
 
-        .breakdown-card {
-            background: var(--background);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
+        @media (max-width: 600px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 8px;
             padding: 16px;
             text-align: center;
+            border: 1px solid #e8eaed;
         }
 
-        .breakdown-card .b-label {
+        .result-box.highlight {
+            background: #e8f0fe;
+            border-color: #d2e3fc;
+        }
+
+        .result-label {
             font-size: 0.85rem;
-            color: var(--text-muted);
+            color: var(--text-secondary);
             margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .breakdown-card .b-value {
-            font-size: 1.25rem;
-            font-weight: 600;
+        .result-value {
+            font-size: 1.4rem;
+            font-weight: 700;
             color: var(--text-main);
         }
 
-        /* Guide & Content Section */
+        .result-box.highlight .result-value {
+            color: var(--primary);
+        }
+
+        /* Guide & SEO Section */
         .guide-section {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--card-bg);
             border-radius: var(--radius);
-            padding: 28px;
-            margin-bottom: 40px;
             box-shadow: var(--shadow);
+            padding: 32px;
+            margin-bottom: 32px;
         }
 
         .guide-section h2 {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             margin-bottom: 12px;
             color: var(--text-main);
         }
 
         .guide-section h3 {
             font-size: 1.1rem;
-            margin-top: 16px;
+            margin-top: 20px;
             margin-bottom: 8px;
             color: var(--text-main);
         }
 
         .guide-section p {
-            color: var(--text-muted);
             margin-bottom: 12px;
+            color: var(--text-secondary);
             font-size: 0.95rem;
         }
 
         .guide-section ul {
             margin-left: 20px;
-            color: var(--text-muted);
+            margin-bottom: 16px;
+            color: var(--text-secondary);
             font-size: 0.95rem;
-            margin-bottom: 12px;
         }
 
         .guide-section li {
@@ -345,10 +341,9 @@
 
         footer {
             text-align: center;
-            color: var(--text-muted);
             font-size: 0.85rem;
-            padding: 20px 0;
-            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding-bottom: 20px;
         }
     </style>
 </head>
@@ -356,237 +351,190 @@
 
     <div class="container">
         <header>
-            <a href="/index.html" class="back-link">&larr; Back to All Tools</a>
+            <a href="/index.html" class="back-link">← Back to All Tools</a>
             <h1>UK Finance Calculator</h1>
-            <p class="subtitle">Quickly estimate repayments, interest, and total costs for personal loans, car finance, and debt in British Pounds (£).</p>
+            <p class="subtitle">Calculate monthly repayments, total interest, and overall borrowing costs for UK loans and vehicle finance.</p>
         </header>
 
         
-        <div style="margin-bottom: 20px; text-align: center; background: #eee; padding: 10px; font-size: 12px; color: #777; border-radius: 4px;">[Advertisement / Top Banner]</div>
-
-        <main class="tool-card">
+        
+        <div class="tool-card">
             <form id="financeForm" novalidate>
                 <div class="form-grid">
                     <!-- Loan Amount -->
                     <div class="form-group">
-                        <label for="loanAmount">Loan Amount (£)</label>
+                        <label for="amount">Loan / Borrowing Amount</label>
                         <div class="input-wrapper">
                             <span class="prefix">£</span>
-                            <input type="number" id="loanAmount" class="has-prefix" value="10000" min="100" max="1000000" step="100" required>
+                            <input type="number" id="amount" class="has-prefix" placeholder="10000" min="1" max="1000000" step="any" required>
                         </div>
-                        <div class="error-msg" id="errLoanAmount">Please enter a valid amount between £100 and £1,000,000.</div>
+                        <div class="error-msg" id="amountError">Please enter a valid amount greater than 0.</div>
                     </div>
 
                     <!-- Interest Rate (APR) -->
                     <div class="form-group">
-                        <label for="interestRate">Interest Rate (APR %)</label>
+                        <label for="rate">Interest Rate (APR)</label>
                         <div class="input-wrapper">
-                            <input type="number" id="interestRate" class="has-suffix" value="6.9" min="0" max="100" step="0.1" required>
+                            <input type="number" id="rate" class="has-suffix" placeholder="6.9" min="0" max="100" step="0.01" required>
                             <span class="suffix">%</span>
                         </div>
-                        <div class="error-msg" id="errInterestRate">Please enter a valid APR between 0% and 100%.</div>
+                        <div class="error-msg" id="rateError">Please enter a valid interest rate between 0 and 100.</div>
                     </div>
 
                     <!-- Loan Term -->
-                    <div class="form-group">
-                        <label for="loanTerm">Loan Term</label>
-                        <input type="number" id="loanTerm" value="36" min="1" max="360" required>
-                        <div class="error-msg" id="errLoanTerm">Please enter a valid term between 1 and 360 months.</div>
-                    </div>
-
-                    <!-- Term Type -->
-                    <div class="form-group">
-                        <label for="termType">Term Unit</label>
-                        <select id="termType">
-                            <option value="months" selected>Months</option>
-                            <option value="years">Years</option>
-                        </select>
+                    <div class="form-group full-width">
+                        <label for="term">Loan Term (Months)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="term" placeholder="36" min="1" max="360" step="1" required>
+                        </div>
+                        <div class="error-msg" id="termError">Please enter a valid loan term in months (1–360).</div>
                     </div>
                 </div>
 
                 <div class="btn-container">
-                    <button type="button" id="calculateBtn" class="btn-primary">Calculate Repayments</button>
-                    <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+                    <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+                    <button type="submit" class="btn-primary" id="calcBtn">Calculate Repayments</button>
                 </div>
             </form>
 
-            <!-- Results Section -->
-            <div id="resultsContainer" class="results-container">
-                <div class="monthly-highlight">
-                    <div class="label">Estimated Monthly Repayment</div>
-                    <div class="amount" id="resMonthly">£0.00</div>
-                </div>
-
-                <div class="breakdown-grid">
-                    <div class="breakdown-card">
-                        <div class="b-label">Total Interest Payable</div>
-                        <div class="b-value" id="resInterest">£0.00</div>
+            <div class="results-container" id="resultsContainer">
+                <div class="results-grid">
+                    <div class="result-box highlight">
+                        <div class="result-label">Monthly Repayment</div>
+                        <div class="result-value" id="resMonthly">£0.00</div>
                     </div>
-                    <div class="breakdown-card">
-                        <div class="b-label">Total Amount Payable</div>
-                        <div class="b-value" id="resTotal">£0.00</div>
+                    <div class="result-box">
+                        <div class="result-label">Total Interest</div>
+                        <div class="result-value" id="resInterest">£0.00</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="result-label">Total Payable</div>
+                        <div class="result-value" id="resTotal">£0.00</div>
                     </div>
                 </div>
             </div>
-        </main>
+        </div>
 
         
-        <div style="margin-bottom: 30px; text-align: center; background: #eee; padding: 10px; font-size: 12px; color: #777; border-radius: 4px;">[Advertisement / Bottom Banner]</div>
 
         <section class="guide-section">
             <h2>About the UK Finance Calculator</h2>
-            <p>Whether you are planning to finance a new vehicle, consolidate your existing credit cards, or borrow money for a major home improvement project, understanding how loans work in the UK is vital. This finance calculator helps you instantly estimate your monthly debt repayments based on standard British lending practices.</p>
+            <p>Whether you are planning to finance a brand new car through Hire Purchase (HP), secure a personal loan for home improvements, or consolidate existing debts, our <strong>UK finance calculator</strong> provides instant clarity on your financial commitments. Understanding your repayment structure ensures you borrow responsibly within your monthly budget.</p>
 
-            <h3>How is the UK Finance Calculation Formula Structured?</h3>
-            <p>UK lenders generally use standard compound interest and amortization formulas to calculate fixed monthly repayments. The mathematical formula applied is:</p>
-            <p><strong>M = P [ r(1 + r)^n ] / [ (1 + r)^n – 1]</strong></p>
-            <ul>
-                <li><strong>M</strong> = Total monthly payment</li>
-                <li><strong>P</strong> = Principal loan amount (£)</li>
-                <li><strong>r</strong> = Monthly interest rate (Annual APR divided by 12 months, expressed as a decimal)</li>
-                <li><strong>n</strong> = Total number of payments (loan term in months)</li>
-            </ul>
+            <h3>How the Formula Works</h3>
+            <p>Fixed-rate consumer loans in the UK typically use standard amortization equations. The monthly repayment ($M$) is calculated using the principal loan amount ($P$), the monthly interest rate ($r$ - calculated as annual APR divided by 12), and the total number of monthly payments ($n$):</p>
+            
+            <p><strong>$M = P \frac{r(1 + r)^n}{(1 + r)^n - 1}$</strong></p>
 
-            <h3>Tips for Finding the Best UK Loan Rates</h3>
+            <h3>Key Tips for Borrowing in the UK</h3>
             <ul>
-                <li><strong>Check Your Credit Score:</strong> UK credit reference agencies like Experian, Equifax, and TransUnion dictate the interest rates you will be offered. Higher scores usually unlock lower representative APRs.</li>
-                <li><strong>Compare Representative APRs:</strong> Under UK regulations, lenders must offer the advertised representative APR to at least 51% of successful applicants. Always check if you qualify before applying to protect your credit rating from hard searches.</li>
-                <li><strong>Factor in Fees:</strong> Some personal loans or car finance arrangements include arrangement fees or early repayment charges. Always inspect the loan agreement details.</li>
+                <li><strong>Check Your Credit Score:</strong> The advertised APR on many UK financial products is a "representative APR," meaning only 51% or more of accepted applicants are guaranteed that rate. A higher credit score qualifies you for lower interest.</li>
+                <li><strong>Look Beyond the Monthly Payment:</strong> While a longer term lowers your monthly commitment, it significantly increases the total interest you will pay over the lifetime of the agreement.</li>
+                <li><strong>Understand Early Repayment Charges:</strong> Many UK finance agreements allow you to settle early, though some may levy minor penalties. Always review your credit agreement terms.</li>
             </ul>
         </section>
 
         <footer>
-            &copy; 2025 Finance Calculator UK. For informational and estimation purposes only. Not financial advice.
+            <p>&copy; <span id="currentYear"></span> UK Finance Tools. For informational and estimation purposes only.</p>
         </footer>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const loanAmountInput = document.getElementById('loanAmount');
-            const interestRateInput = document.getElementById('interestRate');
-            const loanTermInput = document.getElementById('loanTerm');
-            const termTypeSelect = document.getElementById('termType');
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const form = document.getElementById('financeForm');
+        const amountInput = document.getElementById('amount');
+        const rateInput = document.getElementById('rate');
+        const termInput = document.getElementById('term');
+        
+        const amountError = document.getElementById('amountError');
+        const rateError = document.getElementById('rateError');
+        const termError = document.getElementById('termError');
+        
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resMonthly = document.getElementById('resMonthly');
+        const resInterest = document.getElementById('resInterest');
+        const resTotal = document.getElementById('resTotal');
+        const resetBtn = document.getElementById('resetBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
             
-            const calculateBtn = document.getElementById('calculateBtn');
-            const resetBtn = document.getElementById('resetBtn');
-            const resultsContainer = document.getElementById('resultsContainer');
-            
-            const resMonthly = document.getElementById('resMonthly');
-            const resInterest = document.getElementById('resInterest');
-            const resTotal = document.getElementById('resTotal');
+            let isValid = true;
 
-            const errLoanAmount = document.getElementById('errLoanAmount');
-            const errInterestRate = document.getElementById('errInterestRate');
-            const errLoanTerm = document.getElementById('errLoanTerm');
-
-            // Handle term unit toggling logic
-            termTypeSelect.addEventListener('change', () => {
-                if (termTypeSelect.value === 'years') {
-                    loanTermInput.max = 30;
-                    loanTermInput.value = Math.min(Math.round(loanTermInput.value / 12), 30) || 3;
-                } else {
-                    loanTermInput.max = 360;
-                    loanTermInput.value = (parseInt(loanTermInput.value) || 3) * 12;
-                }
-            });
-
-            function formatGBP(amount) {
-                return '£' + amount.toLocaleString('en-GB', {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                });
+            // Validate Amount
+            const amount = parseFloat(amountInput.value);
+            if (isNaN(amount) || amount <= 0) {
+                amountError.style.display = 'block';
+                amountInput.style.borderColor = '#d93025';
+                isValid = false;
+            } else {
+                amountError.style.display = 'none';
+                amountInput.style.borderColor = 'var(--border-color)';
             }
 
-            function validateInputs() {
-                let isValid = true;
-
-                const amount = parseFloat(loanAmountInput.value);
-                if (isNaN(amount) || amount < 100 || amount > 1000000) {
-                    errLoanAmount.style.display = 'block';
-                    isValid = false;
-                } else {
-                    errLoanAmount.style.display = 'none';
-                }
-
-                const rate = parseFloat(interestRateInput.value);
-                if (isNaN(rate) || rate < 0 || rate > 100) {
-                    errInterestRate.style.display = 'block';
-                    isValid = false;
-                } else {
-                    errInterestRate.style.display = 'none';
-                }
-
-                let term = parseInt(loanTermInput.value);
-                const isYears = termTypeSelect.value === 'years';
-                const maxTerm = isYears ? 30 : 360;
-
-                if (isNaN(term) || term < 1 || term > maxTerm) {
-                    errLoanTerm.textContent = `Please enter a valid term between 1 and ${maxTerm} ${termTypeSelect.value}.`;
-                    errLoanTerm.style.display = 'block';
-                    isValid = false;
-                } else {
-                    errLoanTerm.style.display = 'none';
-                }
-
-                return isValid;
+            // Validate Rate
+            const rate = parseFloat(rateInput.value);
+            if (isNaN(rate) || rate < 0 || rate > 100) {
+                rateError.style.display = 'block';
+                rateInput.style.borderColor = '#d93025';
+                isValid = false;
+            } else {
+                rateError.style.display = 'none';
+                rateInput.style.borderColor = 'var(--border-color)';
             }
 
-            function performCalculation() {
-                if (!validateInputs()) {
-                    resultsContainer.classList.remove('visible');
-                    return;
-                }
-
-                const principal = parseFloat(loanAmountInput.value);
-                const annualRate = parseFloat(interestRateInput.value);
-                let termMonths = parseInt(loanTermInput.value);
-
-                if (termTypeSelect.value === 'years') {
-                    termMonths *= 12;
-                }
-
-                let monthlyPayment = 0;
-                let totalPayment = 0;
-                let totalInterest = 0;
-
-                if (annualRate === 0) {
-                    totalPayment = principal;
-                    monthlyPayment = principal / termMonths;
-                    totalInterest = 0;
-                } else {
-                    const monthlyRate = (annualRate / 100) / 12;
-                    const x = Math.pow(1 + monthlyRate, termMonths);
-                    monthlyPayment = (principal * x * monthlyRate) / (x - 1);
-                    totalPayment = monthlyPayment * termMonths;
-                    totalInterest = totalPayment - principal;
-                }
-
-                resMonthly.textContent = formatGBP(monthlyPayment);
-                resInterest.textContent = formatGBP(totalInterest);
-                resTotal.textContent = formatGBP(totalPayment);
-
-                resultsContainer.classList.add('visible');
-                resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            // Validate Term
+            const term = parseInt(termInput.value, 10);
+            if (isNaN(term) || term <= 0 || term > 360) {
+                termError.style.display = 'block';
+                termInput.style.borderColor = '#d93025';
+                isValid = false;
+            } else {
+                termError.style.display = 'none';
+                termInput.style.borderColor = 'var(--border-color)';
             }
 
-            calculateBtn.addEventListener('click', performCalculation);
+            if (!isValid) {
+                resultsContainer.style.display = 'none';
+                return;
+            }
 
-            resetBtn.addEventListener('click', () => {
-                loanAmountInput.value = '10000';
-                interestRateInput.value = '6.9';
-                termTypeSelect.value = 'months';
-                loanTermInput.max = '360';
-                loanTermInput.value = '36';
-                
-                errLoanAmount.style.display = 'none';
-                errInterestRate.style.display = 'none';
-                errLoanTerm.style.display = 'none';
-                
-                resultsContainer.classList.remove('visible');
-            });
+            // Calculation logic
+            let monthlyPayment = 0;
+            let totalPayable = 0;
+            let totalInterest = 0;
 
-            // Auto-calculate on initial load for instant responsiveness
-            performCalculation();
+            if (rate === 0) {
+                totalPayable = amount;
+                monthlyPayment = amount / term;
+                totalInterest = 0;
+            } else {
+                const monthlyRate = (rate / 100) / 12;
+                const factor = Math.pow(1 + monthlyRate, term);
+                monthlyPayment = (amount * monthlyRate * factor) / (factor - 1);
+                totalPayable = monthlyPayment * term;
+                totalInterest = totalPayable - amount;
+            }
+
+            // Render Results
+            resMonthly.textContent = '£' + monthlyPayment.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            resInterest.textContent = '£' + totalInterest.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            resTotal.textContent = '£' + totalPayable.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            resultsContainer.style.display = 'block';
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        resetBtn.addEventListener('click', function() {
+            form.reset();
+            amountError.style.display = 'none';
+            rateError.style.display = 'none';
+            termError.style.display = 'none';
+            amountInput.style.borderColor = 'var(--border-color)';
+            rateInput.style.borderColor = 'var(--border-color)';
+            termInput.style.borderColor = 'var(--border-color)';
+            resultsContainer.style.display = 'none';
         });
     </script>
 </body>
