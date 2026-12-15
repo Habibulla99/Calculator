@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Finance Calculator | Car Finance, Personal Loan & HP Calculator</title>
+    <meta name="description" content="Free UK finance calculator. Calculate monthly repayments, total interest, and total cost for UK car finance, HP (Hire Purchase), and personal loans instantly.">
+    
+    <!-- OpenGraph Tags -->
+    <meta property="og:title" content="UK Finance Calculator | Accurate Loan & HP Repayments">
+    <meta property="og:description" content="Calculate monthly loan repayments, interest rates, and total car finance costs in the UK. Free, fast, and easy to use.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/finance-calculator-uk.html">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://example.com/finance-calculator-uk.html">
+
+    <!-- Schema.org FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does this UK finance calculator work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This calculator computes standard amortised loan or Hire Purchase (HP) monthly repayments in British Pounds (£) based on the vehicle or loan principal amount, the annual interest rate (APR), and the repayment term in months."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between Personal Loan and Car Finance (HP)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A personal loan gives you cash to buy a car outright, making you the legal owner immediately. Hire Purchase (HP) is tied directly to the vehicle, and you only become the legal owner after making your final payment and optional 'option to purchase' fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are UK finance calculator results exact?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The results provide a highly accurate estimation of standard fixed-rate UK loans. Actual lender offers may vary depending on your credit score, status, and any extra dealer fees."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I include a deposit in this calculation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! You can input your cash deposit or trade-in value, which is subtracted from the total vehicle or item price before calculating the financed amount."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #003087;
+            --primary-dark: #001f5c;
+            --accent: #00b0ff;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --success: #198754;
+            --radius: 10px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+        }
+
+        .nav-header {
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .prefix, .suffix {
+            position: absolute;
+            color: var(--text-muted);
+            font-weight: 500;
+            padding: 0 12px;
+            pointer-events: none;
+        }
+
+        .prefix { left: 0; }
+        .suffix { right: 0; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input.has-prefix { padding-left: 30px; }
+        input.has-suffix { padding-right: 45px; }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 48, 135, 0.1);
+        }
+
+        .error-msg {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: #e9ecef;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #dde2e6;
+        }
+
+        /* Results Area */
+        .results-card {
+            margin-top: 30px;
+            border-top: 2px solid var(--border-color);
+            padding-top: 25px;
+            display: none;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-box {
+            background: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-box h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-box .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .result-box.highlight .value {
+            color: var(--success);
+        }
+
+        .breakdown-list {
+            list-style: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .breakdown-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .breakdown-list li:last-child {
+            border-bottom: none;
+        }
+
+        .breakdown-list li:nth-child(even) {
+            background-color: #fdfdfe;
+        }
+
+        /* Guide Section */
+        .guide-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .guide-section h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .guide-section h3 {
+            font-size: 1.1rem;
+            margin: 20px 0 10px 0;
+            color: var(--text-main);
+        }
+
+        .guide-section p {
+            margin-bottom: 12px;
+            color: #495057;
+        }
+
+        .guide-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .guide-section li {
+            margin-bottom: 6px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding: 20px 0;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="nav-header">
+            <a href="/index.html" class="back-link">← Back to All Tools</a>
+        </div>
+
+        <header>
+            <h1>UK Finance Calculator</h1>
+            <p>Calculate your monthly repayments, total interest, and overall loan or car finance cost.</p>
+        </header>
+
+        
+        <div style="margin-bottom: 20px; text-align: center; background: #e9ecef; padding: 15px; border-radius: 6px; color: #6c757d; font-size: 0.85rem;">Advertisement Space (Top)</div>
+
+        <main class="tool-card">
+            <form id="financeForm" novalidate>
+                <div class="form-grid">
+                    
+                    <div class="form-group">
+                        <label for="vehiclePrice">Total Asset / Loan Amount (£)</label>
+                        <div class="input-wrapper">
+                            <span class="prefix">£</span>
+                            <input type="number" id="vehiclePrice" class="has-prefix" value="15000" min="100" max="1000000" step="100" required>
+                        </div>
+                        <div class="error-msg" id="err-vehiclePrice">Please enter a valid amount between £100 and £1,000,000.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deposit">Deposit / Trade-in (£)</label>
+                        <div class="input-wrapper">
+                            <span class="prefix">£</span>
+                            <input type="number" id="deposit" class="has-prefix" value="1500" min="0" max="1000000" step="50">
+                        </div>
+                        <div class="error-msg" id="err-deposit">Deposit cannot exceed the asset price.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (APR %)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="interestRate" class="has-suffix" value="7.9" min="0" max="100" step="0.1" required>
+                            <span class="suffix">%</span>
+                        </div>
+                        <div class="error-msg" id="err-interestRate">Please enter a valid APR between 0% and 100%.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanTerm">Loan Term (Months)</label>
+                        <div class="input-wrapper">
+                            <select id="loanTerm">
+                                <option value="12">12 Months (1 Year)</option>
+                                <option value="24">24 Months (2 Years)</option>
+                                <option value="36">36 Months (3 Years)</option>
+                                <option value="48">48 Months (4 Years)</option>
+                                <option value="60" selected>60 Months (5 Years)</option>
+                                <option value="72">72 Months (6 Years)</option>
+                                <option value="84">84 Months (7 Years)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="btn-primary">Calculate Repayments</button>
+                    <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+                </div>
+            </form>
+
+            <div class="results-card" id="resultsCard">
+                <div class="results-grid">
+                    <div class="result-box highlight">
+                        <h3>Monthly Payment</h3>
+                        <div class="value" id="resMonthly">£0.00</div>
+                    </div>
+                    <div class="result-box">
+                        <h3>Total Interest Payable</h3>
+                        <div class="value" id="resInterest">£0.00</div>
+                    </div>
+                    <div class="result-box">
+                        <h3>Total Amount Payable</h3>
+                        <div class="value" id="resTotal">£0.00</div>
+                    </div>
+                </div>
+
+                <ul class="breakdown-list">
+                    <li><span>Asset / Loan Amount Requested</span> <strong id="sumRequested">£0.00</strong></li>
+                    <li><span>Less Deposit / Trade-in</span> <strong id="sumDeposit">£0.00</strong></li>
+                    <li><span>Net Amount Financed</span> <strong id="sumFinanced">£0.00</strong></li>
+                    <li><span>Total Interest Charges</span> <strong id="sumInterest">£0.00</strong></li>
+                    <li><span>Overall Cost (Inc. Deposit)</span> <strong id="sumOverall">£0.00</strong></li>
+                </ul>
+            </div>
+        </main>
+
+        
+        <div style="margin-bottom: 30px; text-align: center; background: #e9ecef; padding: 15px; border-radius: 6px; color: #6c757d; font-size: 0.85rem;">Advertisement Space (Bottom)</div>
+
+        <section class="guide-section">
+            <h2>Understanding UK Finance & Loan Calculations</h2>
+            <p>Whether you are looking to finance a brand new car via Hire Purchase (HP), Personal Contract Purchase (PCP), or taking out an unsecured personal bank loan, understanding how interest and repayments are calculated is crucial for budgeting. This free UK finance calculator helps you break down your monthly financial commitments instantly.</p>
+
+            <h3>How the UK Finance Formula Works</h3>
+            <p>Standard UK fixed-rate loans use an amortization formula to ensure you pay off equal installments every month, covering both the principal amount and accumulated interest. The formula for monthly payments ($M$) is:</p>
+            <p><strong>$M = P \frac{r(1 + r)^n}{(1 + r)^n - 1}$</strong></p>
+            <ul>
+                <li><strong>$P$</strong> = Principal loan amount (Asset price minus your deposit).</li>
+                <li><strong>$r$</strong> = Monthly interest rate (Annual APR divided by 12 months, expressed as a decimal).</li>
+                <li><strong>$n$</strong> = Total number of monthly repayments (Term in months).</li>
+            </ul>
+
+            <h3>Key Tips for Borrowing in the UK</h3>
+            <ul>
+                <li><strong>Check Your Credit Score:</strong> The advertised "Representative APR" is only guaranteed to be offered to at least 51% of successful applicants. A higher credit rating secures lower interest rates.</li>
+                <li><strong>Increase Your Deposit:</strong> Putting down a higher cash deposit or utilizing a valuable trade-in reduces your net financed amount, lowering both your monthly payment and total interest charges.</li>
+                <li><strong>Choose the Right Term:</strong> Shorter terms mean higher monthly installments but significantly less total interest paid over the life of the agreement.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 UK Finance Calculator Tool. For illustrative and estimation purposes only. Always consult an FCA-regulated financial advisor before entering credit agreements.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("financeForm");
+            const resetBtn = document.getElementById("resetBtn");
+            const resultsCard = document.getElementById("resultsCard");
+
+            // Input elements
+            const vehiclePriceInput = document.getElementById("vehiclePrice");
+            const depositInput = document.getElementById("deposit");
+            const interestRateInput = document.getElementById("interestRate");
+            const loanTermSelect = document.getElementById("loanTerm");
+
+            // Result display elements
+            const resMonthly = document.getElementById("resMonthly");
+            const resInterest = document.getElementById("resInterest");
+            const resTotal = document.getElementById("resTotal");
+            const sumRequested = document.getElementById("sumRequested");
+            const sumDeposit = document.getElementById("sumDeposit");
+            const sumFinanced = document.getElementById("sumFinanced");
+            const sumInterest = document.getElementById("sumInterest");
+            const sumOverall = document.getElementById("sumOverall");
+
+            function formatCurrency(amount) {
+                return new Intl.NumberFormat('en-GB', {
+                    style: 'currency',
+                    currency: 'GBP'
+                }).format(amount);
+            }
+
+            function calculateFinance(e) {
+                if (e) e.preventDefault();
+
+                // Clear previous errors
+                document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+                
+                const vehiclePrice = parseFloat(vehiclePriceInput.value);
+                const deposit = parseFloat(depositInput.value) || 0;
+                const apr = parseFloat(interestRateInput.value);
+                const months = parseInt(loanTermSelect.value);
+
+                let hasError = false;
+
+                if (isNaN(vehiclePrice) || vehiclePrice < 100 || vehiclePrice > 1000000) {
+                    document.getElementById('err-vehiclePrice').style.display = 'block';
+                    hasError = true;
+                }
+
+                if (isNaN(deposit) || deposit < 0 || deposit >= vehiclePrice) {
+                    document.getElementById('err-deposit').style.display = 'block';
+                    hasError = true;
+                }
+
+                if (isNaN(apr) || apr < 0 || apr > 100) {
+                    document.getElementById('err-interestRate').style.display = 'block';
+                    hasError = true;
+                }
+
+                if (hasError) {
+                    resultsCard.style.display = 'none';
+                    return;
+                }
+
+                const principal = vehiclePrice - deposit;
+                let monthlyPayment = 0;
+                let totalInterest = 0;
+                let totalPayable = 0;
+
+                if (apr === 0) {
+                    monthlyPayment = principal / months;
+                    totalInterest = 0;
+                    totalPayable = principal;
+                } else {
+                    const monthlyRate = (apr / 100) / 12;
+                    const compounding = Math.pow(1 + monthlyRate, months);
+                    monthlyPayment = principal * (monthlyRate * compounding) / (compounding - 1);
+                    totalPayable = monthlyPayment * months;
+                    totalInterest = totalPayable - principal;
+                }
+
+                // Populate results
+                resMonthly.textContent = formatCurrency(monthlyPayment);
+                resInterest.textContent = formatCurrency(totalInterest);
+                resTotal.textContent = formatCurrency(totalPayable);
+
+                sumRequested.textContent = formatCurrency(vehiclePrice);
+                sumDeposit.textContent = formatCurrency(deposit);
+                sumFinanced.textContent = formatCurrency(principal);
+                sumInterest.textContent = formatCurrency(totalInterest);
+                sumOverall.textContent = formatCurrency(totalPayable + deposit);
+
+                resultsCard.style.display = 'block';
+                resultsCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            form.addEventListener("submit", calculateFinance);
+
+            resetBtn.addEventListener("click", function () {
+                form.reset();
+                vehiclePriceInput.value = "15000";
+                depositInput.value = "1500";
+                interestRateInput.value = "7.9";
+                loanTermSelect.value = "60";
+                resultsCard.style.display = 'none';
+                document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
+            });
+
+            // Automatically run calculation on initial load for immediate feedback
+            calculateFinance();
+        });
+    </script>
+</body>
+</html>
