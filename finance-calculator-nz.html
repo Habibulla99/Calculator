@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finance Calculator NZ | Free Loan & Personal Finance Estimator</title>
-    <meta name="description" content="Calculate loan repayments, interest rates, and total costs with our free New Zealand finance calculator. Ideal for personal loans, car loans, and debt consolidation in NZ.">
+    <title>Finance Calculator NZ | Loan, Interest & Repayment Estimator</title>
+    <meta name="description" content="Use our free Finance Calculator NZ to accurately estimate loan repayments, interest charges, and total costs in New Zealand dollars (NZD). Fast, responsive, and easy to use.">
     <link rel="canonical" href="https://calculator-5ew.pages.dev/finance-calculator-nz.html">
-
+    
     <!-- Open Graph Metadata -->
-    <meta property="og:title" content="Finance Calculator NZ | Free Loan & Personal Finance Estimator">
-    <meta property="og:description" content="Calculate loan repayments, interest rates, and total costs with our free New Zealand finance calculator. Ideal for personal loans, car loans, and debt consolidation in NZ.">
-    <meta property="og:url" content="https://calculator-5ew.pages.dev/finance-calculator-nz.html">
+    <meta property="og:title" content="Finance Calculator NZ | Loan, Interest & Repayment Estimator">
+    <meta property="og:description" content="Calculate your New Zealand loan repayments, interest rates, and total costs instantly. Free online financial tool tailored for NZ borrowers.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://calculator-5ew.pages.dev/finance-calculator-nz.html">
 
-    <!-- JSON-LD FAQPage Schema -->
+    <!-- JSON-LD FAQ Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -21,35 +21,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How do I calculate loan repayments in New Zealand?",
-          "node": "To calculate loan repayments in NZ, enter your total loan amount, the annual interest rate (p.a.), and the loan term in years or months. Our finance calculator instantly determines your weekly, fortnightly, or monthly payment amounts along with total interest payable.",
+          "name": "How do I use the Finance Calculator NZ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To calculate loan repayments in NZ, enter your total loan amount, the annual interest rate (p.a.), and the loan term in years or months. Our finance calculator instantly determines your weekly, fortnightly, or monthly payment amounts along with total interest payable."
+            "text": "Simply enter your total loan amount in NZD, the annual interest rate percentage, the loan term in years, and select your preferred repayment frequency (weekly, fortnightly, or monthly). The calculator will instantly display your recurring payment, total interest, and total cost."
           }
         },
         {
           "@type": "Question",
-          "name": "Are there additional fees included in NZ personal loans?",
+          "name": "Are New Zealand interest rates calculated differently?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, many New Zealand lenders charge establishment fees and monthly account keeping fees. You can include these extra costs directly into our calculator to get an accurate total cost of borrowing."
+            "text": "New Zealand loans typically compound interest based on your repayment frequency (e.g., monthly, fortnightly, or weekly). This calculator uses standard compounding formulas applicable across NZ banking institutions for personal, car, and home loans."
           }
         },
         {
           "@type": "Question",
-          "name": "How does payment frequency affect my total interest?",
+          "name": "Is this finance calculator free to use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Choosing weekly or fortnightly payments instead of monthly payments results in making slightly more payments per year (equivalent to 13 monthly payments instead of 12). This reduces the principal faster and saves you money on total interest."
+            "text": "Yes, our Finance Calculator NZ is 100% free with no registration or downloads required. You can run as many calculations as you need to compare different interest rates and loan terms."
           }
         },
         {
           "@type": "Question",
-          "name": "Is this finance calculator suitable for car loans and personal loans in NZ?",
+          "name": "Does this tool account for extra fees or balloon payments?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, this tool is versatile and can be used for standard personal loans, vehicle financing, asset finance, and debt consolidation loans across New Zealand financial institutions."
+            "text": "This calculator focuses on principal and interest calculations. It does not factor in establishment fees, monthly account-keeping fees, or balloon payments, so you should check with your specific lender for final figures."
           }
         }
       ]
@@ -59,29 +58,27 @@
     <style>
         :root {
             --primary: #1a73e8;
-            --primary-dark: #1557b0;
+            --primary-hover: #1557b0;
             --bg-color: #f8f9fa;
             --card-bg: #ffffff;
             --text-main: #202124;
             --text-secondary: #5f6368;
             --border-color: #dadce0;
-            --error: #d93025;
-            --success: #188038;
-            --radius: 8px;
-            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --error-color: #d93025;
+            --success-bg: #e8f0fe;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            line-height: 1.5;
+            line-height: 1.6;
             padding: 20px;
         }
 
@@ -100,7 +97,7 @@
             text-decoration: none;
             font-weight: 500;
             margin-bottom: 12px;
-            font-size: 14px;
+            font-size: 0.95rem;
         }
 
         .back-link:hover {
@@ -108,22 +105,21 @@
         }
 
         h1 {
-            font-size: 26px;
-            font-weight: 700;
+            font-size: 2rem;
             color: var(--text-main);
             margin-bottom: 8px;
         }
 
         .subtitle {
             color: var(--text-secondary);
-            font-size: 15px;
+            font-size: 1rem;
         }
 
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 24px;
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 32px;
             margin-bottom: 24px;
             border: 1px solid var(--border-color);
         }
@@ -141,7 +137,7 @@
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
 
         .form-group.full-width {
@@ -150,67 +146,76 @@
 
         label {
             display: block;
-            font-size: 14px;
             font-weight: 500;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
             color: var(--text-main);
         }
 
-        .input-with-symbol {
+        .input-wrapper {
             position: relative;
             display: flex;
             align-items: center;
         }
 
-        .input-symbol {
+        .input-prefix {
             position: absolute;
-            left: 12px;
+            left: 14px;
             color: var(--text-secondary);
-            font-size: 15px;
-            pointer-events: none;
+            font-weight: 500;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
         }
 
         input, select {
             width: 100%;
-            padding: 10px 12px;
-            font-size: 16px;
+            padding: 12px 14px;
+            font-size: 1rem;
             border: 1px solid var(--border-color);
-            border-radius: var(--radius);
+            border-radius: 8px;
             outline: none;
-            transition: border-color 0.2s;
-            background: #fff;
-            color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background-color: #fff;
         }
 
-        .has-symbol {
-            padding-left: 30px;
+        input.has-prefix {
+            padding-left: 36px;
+        }
+
+        input.has-suffix {
+            padding-right: 36px;
         }
 
         input:focus, select:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(26,115,232,0.15);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
         }
 
         .error-msg {
-            color: var(--error);
-            font-size: 12px;
-            margin-top: 4px;
+            color: var(--error-color);
+            font-size: 0.85rem;
+            margin-top: 5px;
             display: none;
         }
 
         .btn-group {
             display: flex;
             gap: 12px;
-            margin-top: 20px;
+            margin-top: 10px;
         }
 
         button {
-            padding: 12px 20px;
-            font-size: 16px;
+            padding: 12px 24px;
+            font-size: 1rem;
             font-weight: 500;
-            border-radius: var(--radius);
-            border: none;
+            border-radius: 8px;
             cursor: pointer;
+            border: none;
             transition: background-color 0.2s;
         }
 
@@ -221,7 +226,7 @@
         }
 
         .btn-primary:hover {
-            background-color: var(--primary-dark);
+            background-color: var(--primary-hover);
         }
 
         .btn-secondary {
@@ -231,118 +236,118 @@
         }
 
         .btn-secondary:hover {
-            background-color: #e8eaed;
-            color: var(--text-main);
+            background-color: #e4e6e8;
         }
 
-        /* Results Section Styling */
-        .results-container {
-            border-top: 2px solid var(--bg-color);
-            margin-top: 24px;
+        /* Results Section */
+        .results-section {
+            margin-top: 32px;
             padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+            display: none;
         }
 
-        .primary-result-box {
-            background: #e8f0fe;
-            border-radius: var(--radius);
+        .results-header {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .main-result-box {
+            background-color: var(--success-bg);
+            border-radius: 8px;
             padding: 20px;
             text-align: center;
             margin-bottom: 20px;
         }
 
-        .primary-result-label {
-            font-size: 14px;
-            color: var(--primary-dark);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .main-result-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
             margin-bottom: 4px;
         }
 
-        .primary-result-value {
-            font-size: 32px;
+        .main-result-value {
+            font-size: 2.2rem;
             font-weight: 700;
-            color: var(--primary-dark);
+            color: var(--primary);
         }
 
-        .stats-grid {
+        .breakdown-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
         }
 
         @media (max-width: 600px) {
-            .stats-grid {
+            .breakdown-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        .stat-card {
-            background: #f8f9fa;
+        .breakdown-card {
+            background-color: #f8f9fa;
             border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 14px;
-            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
         }
 
-        .stat-label {
-            font-size: 12px;
+        .breakdown-label {
+            font-size: 0.9rem;
             color: var(--text-secondary);
             margin-bottom: 4px;
         }
 
-        .stat-value {
-            font-size: 18px;
+        .breakdown-value {
+            font-size: 1.3rem;
             font-weight: 600;
             color: var(--text-main);
         }
 
-        /* Guide Section */
-        .guide-section {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 24px;
+        /* Guide & SEO content */
+        .content-section {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 32px;
+            margin-bottom: 32px;
             border: 1px solid var(--border-color);
-            margin-top: 24px;
         }
 
-        .guide-section h2 {
-            font-size: 20px;
-            margin-bottom: 12px;
+        .content-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
             color: var(--text-main);
         }
 
-        .guide-section h3 {
-            font-size: 16px;
+        .content-section h3 {
+            font-size: 1.1rem;
             margin: 16px 0 8px 0;
             color: var(--text-main);
         }
 
-        .guide-section p {
+        .content-section p {
             margin-bottom: 12px;
             color: var(--text-secondary);
-            font-size: 14px;
+            font-size: 0.98rem;
         }
 
-        .guide-section ul {
+        .content-section ul {
             margin-left: 20px;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
             color: var(--text-secondary);
-            font-size: 14px;
         }
 
-        .guide-section li {
+        .content-section li {
             margin-bottom: 6px;
+            font-size: 0.98rem;
         }
 
         footer {
             text-align: center;
-            margin-top: 32px;
-            font-size: 13px;
             color: var(--text-secondary);
-            padding-bottom: 20px;
+            font-size: 0.85rem;
+            padding: 20px 0;
         }
     </style>
 </head>
@@ -350,68 +355,55 @@
 
     <div class="container">
         <header>
-            <a href="/index.html" class="back-link">&larr; Back to All Tools</a>
+            <a href="/index.html" class="back-link">← Back to All Tools</a>
             <h1>Finance Calculator NZ</h1>
-            <p class="subtitle">Accurately calculate loan repayments, total interest, and fees for New Zealand personal and vehicle loans.</p>
+            <p class="subtitle">Accurately calculate your loan repayments, interest rates, and total borrowing costs in New Zealand Dollars (NZD).</p>
         </header>
 
         
-        <div style="background:#eef2f5; border:1px dashed #b0c4de; padding:12px; text-align:center; font-size:12px; color:#666; margin-bottom:20px; border-radius:6px;">
-            Advertisement Space (Top)
-        </div>
+        <div style="margin-bottom: 20px; text-align: center; background: #eaedf0; padding: 12px; border-radius: 8px; font-size: 0.85rem; color: #666;">Advertisement Space (Top)</div>
 
-        <div class="card">
+        <main class="tool-card">
             <form id="financeForm" novalidate>
                 <div class="form-grid">
                     <!-- Loan Amount -->
                     <div class="form-group">
-                        <label for="loanAmount">Loan Amount ($ NZD)</label>
-                        <div class="input-with-symbol">
-                            <span class="input-symbol">$</span>
-                            <input type="number" id="loanAmount" class="has-symbol" value="25000" min="100" max="10000000" step="100" required>
+                        <label for="loanAmount">Loan Amount (NZD)</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">$</span>
+                            <input type="number" id="loanAmount" class="has-prefix" placeholder="50000" min="1" step="any" required>
                         </div>
-                        <div class="error-msg" id="errLoanAmount">Please enter a valid loan amount between $100 and $10,000,000.</div>
+                        <div class="error-msg" id="loanAmountError">Please enter a valid loan amount greater than 0.</div>
                     </div>
 
                     <!-- Interest Rate -->
                     <div class="form-group">
-                        <label for="interestRate">Interest Rate (% p.a.)</label>
-                        <input type="number" id="interestRate" value="9.95" min="0.01" max="100" step="0.01" required>
-                        <div class="error-msg" id="errInterestRate">Please enter a valid interest rate between 0.01% and 100%.</div>
+                        <label for="interestRate">Annual Interest Rate (% p.a.)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="interestRate" class="has-suffix" placeholder="7.95" min="0" max="100" step="0.01" required>
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <div class="error-msg" id="interestRateError">Please enter a valid interest rate between 0 and 100.</div>
                     </div>
 
                     <!-- Loan Term -->
                     <div class="form-group">
-                        <label for="loanTerm">Loan Term</label>
-                        <input type="number" id="loanTerm" value="5" min="1" max="40" step="1" required>
-                        <div class="error-msg" id="errLoanTerm">Please enter a valid term between 1 and 40 years.</div>
-                    </div>
-
-                    <!-- Payment Frequency -->
-                    <div class="form-group">
-                        <label for="paymentFrequency">Payment Frequency</label>
-                        <select id="paymentFrequency">
-                            <option value="weekly">Weekly</option>
-                            <option value="fortnightly">Fortnightly</option>
-                            <option value="monthly" selected>Monthly</option>
-                        </select>
-                    </div>
-
-                    <!-- Establishment Fee -->
-                    <div class="form-group">
-                        <label for="setupFee">Establishment Fee ($ NZD)</label>
-                        <div class="input-with-symbol">
-                            <span class="input-symbol">$</span>
-                            <input type="number" id="setupFee" class="has-symbol" value="250" min="0" max="5000" step="10">
+                        <label for="loanTerm">Loan Term (Years)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="loanTerm" placeholder="5" min="0.1" max="50" step="0.1" required>
                         </div>
+                        <div class="error-msg" id="loanTermError">Please enter a valid loan term between 0.1 and 50 years.</div>
                     </div>
 
-                    <!-- Monthly Account Fee -->
+                    <!-- Repayment Frequency -->
                     <div class="form-group">
-                        <label for="monthlyFee">Ongoing Account Fee ($ NZD)</label>
-                        <div class="input-with-symbol">
-                            <span class="input-symbol">$</span>
-                            <input type="number" id="monthlyFee" class="has-symbol" value="10" min="0" max="200" step="1">
+                        <label for="frequency">Repayment Frequency</label>
+                        <div class="input-wrapper">
+                            <select id="frequency">
+                                <option value="weekly">Weekly</option>
+                                <option value="fortnightly">Fortnightly</option>
+                                <option value="monthly" selected>Monthly</option>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -422,192 +414,186 @@
                 </div>
             </form>
 
-            <div class="results-container" id="resultsContainer">
-                <div class="primary-result-box">
-                    <div class="primary-result-label" id="periodicLabel">Estimated Monthly Payment</div>
-                    <div class="primary-result-value" id="periodicPayment">$546.82</div>
+            <!-- Results Display -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">Estimated Breakdown</div>
+                
+                <div class="main-result-box">
+                    <div class="main-result-label" id="mainResultLabel">Estimated Monthly Repayment</div>
+                    <div class="main-result-value" id="mainResultValue">$0.00</div>
                 </div>
 
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-label">Total Principal</div>
-                        <div class="stat-value" id="resPrincipal">$25,000.00</div>
+                <div class="breakdown-grid">
+                    <div class="breakdown-card">
+                        <div class="breakdown-label">Total Principal Amount</div>
+                        <div class="breakdown-value" id="totalPrincipal">$0.00</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Total Interest</div>
-                        <div class="stat-value" id="resInterest">$7,559.20</div>
+                    <div class="breakdown-card">
+                        <div class="breakdown-label">Total Interest Payable</div>
+                        <div class="breakdown-value" id="totalInterest">$0.00</div>
                     </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Total Cost (incl. fees)</div>
-                        <div class="stat-value" id="resTotalCost">$33,159.20</div>
+                    <div class="breakdown-card full-width" style="grid-column: 1 / -1;">
+                        <div class="breakdown-label">Total Cost of Loan (Principal + Interest)</div>
+                        <div class="breakdown-value" id="totalCost">$0.00</div>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
 
         
-        <div style="background:#eef2f5; border:1px dashed #b0c4de; padding:12px; text-align:center; font-size:12px; color:#666; margin-bottom:20px; border-radius:6px;">
-            Advertisement Space (Bottom)
-        </div>
+        <div style="margin-bottom: 24px; text-align: center; background: #eaedf0; padding: 12px; border-radius: 8px; font-size: 0.85rem; color: #666;">Advertisement Space (Bottom)</div>
 
-        <section class="guide-section">
-            <h2>Complete Guide to Personal Finance & Loans in New Zealand</h2>
-            <p>Navigating financial commitments in New Zealand requires a clear understanding of how loans, interest rates, and lender fees interact over time. Whether you are purchasing a vehicle, consolidating high-interest credit card debt, or funding a major personal expense, utilizing an accurate finance calculator is the first step toward smart borrowing.</p>
+        <section class="content-section">
+            <h2>Complete Guide to Using the Finance Calculator NZ</h2>
+            <p>Navigating loans and credit in New Zealand requires a clear understanding of how interest accrues and how regular repayments impact your financial health. Whether you are planning to purchase a new vehicle, consolidate high-interest debt, or fund personal projects, our Finance Calculator NZ provides accurate projections based on standard New Zealand lending criteria.</p>
 
-            <h3>How Loan Repayments are Calculated in NZ</h3>
-            <p>Standard amortising loans in New Zealand calculate interest based on the remaining principal balance. Each repayment is split into two components: interest charges for that period and principal reduction. As you pay down the balance, the portion of your payment going toward interest decreases, while the portion reducing your principal increases.</p>
+            <h3>How the Formula Works</h3>
+            <p>The calculator uses the standard amortization formula applied by NZ retail banks and financial institutions:</p>
+            <p><strong>M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1]</strong></p>
             <ul>
-                <li><strong>Weekly & Fortnightly Payments:</strong> Opting for shorter payment frequencies leads to 52 weekly or 26 fortnightly payments per year. Because this equals 13 monthly payment cycles annually instead of 12, you amortise the debt faster and reduce overall interest expense.</li>
-                <li><strong>Establishment & Account Fees:</strong> NZ lenders frequently charge upfront documentation or establishment fees, along with monthly service fees. Capitalising or paying these alongside your loan significantly impacts the actual total cost of credit.</li>
+                <li><strong>M:</strong> Total periodic payment</li>
+                <li><strong>P:</strong> Principal loan amount (NZD)</li>
+                <li><strong>i:</strong> Interest rate per compounding period (Annual rate divided by payment frequency count)</li>
+                <li><strong>n:</strong> Total number of payments over the life of the loan</li>
             </ul>
 
-            <h3>Tips for Finding Better Finance Terms</h3>
-            <p>Before locking in a finance contract with any registered New Zealand bank or non-bank deposit taker, compare multiple offers and examine the <em>Annual Interest Rate (p.a.)</em> alongside any mandatory fees. Always check if the loan allows early repayments without incurring hefty penalty charges, giving you flexibility to clear your debt sooner.</p>
+            <h3>Tips for Borrowing in New Zealand</h3>
+            <ul>
+                <li><strong>Choose Fortnightly or Weekly Repayments:</strong> Aligning your repayments with your salary cycle (often weekly or fortnightly) results in making the equivalent of 13 monthly payments per year instead of 12, significantly reducing total interest and shortening your loan term.</li>
+                <li><strong>Shop Around for Rates:</strong> Personal loan and mortgage interest rates fluctuate across New Zealand lenders. Even a fraction of a percent difference can save you hundreds or thousands of dollars over a multi-year term.</li>
+                <li><strong>Factor in Additional Fees:</strong> Remember that banks often charge establishment fees and monthly account maintenance fees which are separate from the core principal and interest calculated here.</li>
+            </ul>
         </section>
 
         <footer>
-            <p>&copy; 2025 Finance Calculator NZ. For informational and estimation purposes only. Always consult a licensed financial adviser in New Zealand before entering credit agreements.</p>
+            &copy; 2025 Finance Calculator NZ. All rights reserved. Designed for estimation purposes only.
         </footer>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const form = document.getElementById('financeForm');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultsSection = document.getElementById('resultsSection');
+
             const loanAmountInput = document.getElementById('loanAmount');
             const interestRateInput = document.getElementById('interestRate');
             const loanTermInput = document.getElementById('loanTerm');
-            const paymentFrequencySelect = document.getElementById('paymentFrequency');
-            const setupFeeInput = document.getElementById('setupFee');
-            const monthlyFeeInput = document.getElementById('monthlyFee');
+            const frequencySelect = document.getElementById('frequency');
 
-            const periodicLabel = document.getElementById('periodicLabel');
-            const periodicPayment = document.getElementById('periodicPayment');
-            const resPrincipal = document.getElementById('resPrincipal');
-            const resInterest = document.getElementById('resInterest');
-            const resTotalCost = document.getElementById('resTotalCost');
+            const loanAmountError = document.getElementById('loanAmountError');
+            const interestRateError = document.getElementById('interestRateError');
+            const loanTermError = document.getElementById('loanTermError');
 
-            const errLoanAmount = document.getElementById('errLoanAmount');
-            const errInterestRate = document.getElementById('errInterestRate');
-            const errLoanTerm = document.getElementById('errLoanTerm');
-            const resetBtn = document.getElementById('resetBtn');
+            const mainResultLabel = document.getElementById('mainResultLabel');
+            const mainResultValue = document.getElementById('mainResultValue');
+            const totalPrincipalEl = document.getElementById('totalPrincipal');
+            const totalInterestEl = document.getElementById('totalInterest');
+            const totalCostEl = document.getElementById('totalCost');
 
-            function formatCurrency(amount) {
-                return '$' + Number(amount).toLocaleString('en-NZ', {
+            function formatNZD(amount) {
+                return new Intl.NumberFormat('en-NZ', {
+                    style: 'currency',
+                    currency: 'NZD',
                     minimumFractionDigits: 2,
                     maximumFractionDigits: 2
-                });
-            }
-
-            function calculateFinance() {
-                // Clear previous errors
-                let isValid = true;
-
-                const principal = parseFloat(loanAmountInput.value);
-                const annualRate = parseFloat(interestRateInput.value);
-                const years = parseFloat(loanTermInput.value);
-                const frequency = paymentFrequencySelect.value;
-                const setupFee = parseFloat(setupFeeInput.value) || 0;
-                const monthlyFee = parseFloat(monthlyFeeInput.value) || 0;
-
-                // Validation
-                if (isNaN(principal) || principal < 100 || principal > 10000000) {
-                    errLoanAmount.style.display = 'block';
-                    isValid = false;
-                } else {
-                    errLoanAmount.style.display = 'none';
-                }
-
-                if (isNaN(annualRate) || annualRate <= 0 || annualRate > 100) {
-                    errInterestRate.style.display = 'block';
-                    isValid = false;
-                } else {
-                    errInterestRate.style.display = 'none';
-                }
-
-                if (isNaN(years) || years <= 0 || years > 40) {
-                    errLoanTerm.style.display = 'block';
-                    isValid = false;
-                } else {
-                    errLoanTerm.style.display = 'none';
-                }
-
-                if (!isValid) return;
-
-                // Determine periods per year
-                let periodsPerYear = 12;
-                let labelText = 'Estimated Monthly Payment';
-                if (frequency === 'weekly') {
-                    periodsPerYear = 52;
-                    labelText = 'Estimated Weekly Payment';
-                } else if (frequency === 'fortnightly') {
-                    periodsPerYear = 26;
-                    labelText = 'Estimated Fortnightly Payment';
-                }
-
-                const totalPeriods = Math.round(years * periodsPerYear);
-                const periodicRate = (annualRate / 100) / periodsPerYear;
-
-                // Amortization calculation for principal + interest
-                let periodicPaymentAmount = 0;
-                if (periodicRate === 0) {
-                    periodicPaymentAmount = principal / totalPeriods;
-                } else {
-                    periodicPaymentAmount = (principal * periodicRate * Math.pow(1 + periodicRate, totalPeriods)) / (Math.pow(1 + periodicRate, totalPeriods) - 1);
-                }
-
-                // Calculate ongoing account fees per period
-                let periodicAccountFee = 0;
-                if (frequency === 'monthly') {
-                    periodicAccountFee = monthlyFee;
-                } else if (frequency === 'fortnightly') {
-                    periodicAccountFee = (monthlyFee * 12) / 26;
-                } else if (frequency === 'weekly') {
-                    periodicAccountFee = (monthlyFee * 12) / 52;
-                }
-
-                const totalPeriodicPayment = periodicPaymentAmount + periodicAccountFee;
-                const totalPaymentsAmount = totalPeriodicPayment * totalPeriods;
-                const totalInterestPaid = (periodicPaymentAmount * totalPeriods) - principal;
-                const totalFeesPaid = setupFee + (periodicAccountFee * totalPeriods);
-                const overallCost = principal + totalInterestPaid + totalFeesPaid;
-
-                // Update UI
-                periodicLabel.textContent = labelText;
-                periodicPayment.textContent = formatCurrency(totalPeriodicPayment);
-                resPrincipal.textContent = formatCurrency(principal);
-                resInterest.textContent = formatCurrency(totalInterestPaid + totalFeesPaid); // inclusive of fees for conservative total interest/cost transparency
-                resTotalCost.textContent = formatCurrency(overallCost);
+                }).format(amount);
             }
 
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                calculateFinance();
-            });
+                let isValid = true;
 
-            // Auto-calculate on input changes
-            const inputs = form.querySelectorAll('input, select');
-            inputs.forEach(input => {
-                input.addEventListener('input', calculateFinance);
-                input.addEventListener('change', calculateFinance);
+                // Validate Loan Amount
+                const principal = parseFloat(loanAmountInput.value);
+                if (isNaN(principal) || principal <= 0) {
+                    loanAmountError.style.display = 'block';
+                    loanAmountInput.style.borderColor = 'var(--error-color)';
+                    isValid = false;
+                } else {
+                    loanAmountError.style.display = 'none';
+                    loanAmountInput.style.borderColor = 'var(--border-color)';
+                }
+
+                // Validate Interest Rate
+                const annualRate = parseFloat(interestRateInput.value);
+                if (isNaN(annualRate) || annualRate < 0 || annualRate > 100) {
+                    interestRateError.style.display = 'block';
+                    interestRateInput.style.borderColor = 'var(--error-color)';
+                    isValid = false;
+                } else {
+                    interestRateError.style.display = 'none';
+                    interestRateInput.style.borderColor = 'var(--border-color)';
+                }
+
+                // Validate Loan Term
+                const termYears = parseFloat(loanTermInput.value);
+                if (isNaN(termYears) || termYears <= 0 || termYears > 50) {
+                    loanTermError.style.display = 'block';
+                    loanTermInput.style.borderColor = 'var(--error-color)';
+                    isValid = false;
+                } else {
+                    loanTermError.style.display = 'none';
+                    loanTermInput.style.borderColor = 'var(--border-color)';
+                }
+
+                if (!isValid) {
+                    resultsSection.style.display = 'none';
+                    return;
+                }
+
+                // Calculation logic
+                const frequency = frequencySelect.value;
+                let periodsPerYear = 12;
+                let freqLabel = 'Monthly';
+
+                if (frequency === 'weekly') {
+                    periodsPerYear = 52;
+                    freqLabel = 'Weekly';
+                } else if (frequency === 'fortnightly') {
+                    periodsPerYear = 26;
+                    freqLabel = 'Fortnightly';
+                }
+
+                const totalPayments = termYears * periodsPerYear;
+                const periodicRate = (annualRate / 100) / periodsPerYear;
+
+                let periodicPayment = 0;
+                let totalInterest = 0;
+                let totalCost = 0;
+
+                if (periodicRate === 0) {
+                    periodicPayment = principal / totalPayments;
+                    totalCost = principal;
+                    totalInterest = 0;
+                } else {
+                    const pow = Math.pow(1 + periodicRate, totalPayments);
+                    periodicPayment = principal * (periodicRate * pow) / (pow - 1);
+                    totalCost = periodicPayment * totalPayments;
+                    totalInterest = totalCost - principal;
+                }
+
+                // Render Results
+                mainResultLabel.textContent = `Estimated ${freqLabel} Repayment`;
+                mainResultValue.textContent = formatNZD(periodicPayment);
+                totalPrincipalEl.textContent = formatNZD(principal);
+                totalInterestEl.textContent = formatNZD(totalInterest);
+                totalCostEl.textContent = formatNZD(totalCost);
+
+                resultsSection.style.display = 'block';
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             });
 
             resetBtn.addEventListener('click', () => {
-                loanAmountInput.value = '25000';
-                interestRateInput.value = '9.95';
-                loanTermInput.value = '5';
-                paymentFrequencySelect.value = 'monthly';
-                setupFeeInput.value = '250';
-                monthlyFeeInput.value = '10';
-
-                errLoanAmount.style.display = 'none';
-                errInterestRate.style.display = 'none';
-                errLoanTerm.style.display = 'none';
-
-                calculateFinance();
+                form.reset();
+                loanAmountError.style.display = 'none';
+                interestRateError.style.display = 'none';
+                loanTermError.style.display = 'none';
+                loanAmountInput.style.borderColor = 'var(--border-color)';
+                interestRateInput.style.borderColor = 'var(--border-color)';
+                loanTermInput.style.borderColor = 'var(--border-color)';
+                resultsSection.style.display = 'none';
             });
-
-            // Initial run
-            calculateFinance();
         });
     </script>
 </body>
