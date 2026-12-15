@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Micro-Tools &amp; Calculators Directory</title>
+  <meta name="description" content="Explore our fast, free, privacy-friendly collection of online calculators, converters, estimators, and text utilities.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1a73e8;
+      --accent-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 48px 20px 40px;
+      text-align: center;
+    }
+    .header-inner { max-width: 960px; margin: 0 auto; }
+    .header h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .header p { color: #cbd5e1; font-size: 1rem; max-width: 600px; margin: 0 auto 24px; }
+    .search-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .search-input::placeholder { color: #94a3b8; }
+    .search-input:focus { background: rgba(255,255,255,0.16); border-color: #60a5fa; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 56px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cat-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .count-label { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(26, 115, 232, 0.1);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .arrow { color: var(--muted); font-weight: 700; transition: transform 0.15s; }
+    .tool-card:hover .arrow { transform: translateX(3px); color: var(--accent); }
+    .card-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .card-meta { font-size: 0.82rem; color: var(--muted); margin-top: auto; }
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .ad-wrap { margin: 20px auto; text-align: center; max-width: 100%; overflow: hidden; }
+    .footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>Free Online Calculators &amp; Micro-Tools</h1>
+      <p>Fast, accurate, browser-based utilities. Zero sign-up required.</p>
+      <div class="search-wrap">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search 1 tools (e.g. mortgage, ROI, converter)..." aria-label="Search tools">
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <div class="controls">
+      <div class="pills" id="categoryPills">
+        <button class="cat-pill active" data-cat="ALL">All Tools</button>
+        <button class="cat-pill" data-cat="Finance">Finance</button>
+      </div>
+      <div class="count-label" id="countLabel">1 tools available</div>
+    </div>
+
+    <div class="grid" id="toolsGrid">
+      
+      <a class="tool-card" href="./finance-calculator.html" data-category="Finance" data-title="finance calculator">
+        <div class="card-top">
+          <span class="badge">Finance</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </div>
+        <h2 class="card-title">Finance Calculator</h2>
+        <p class="card-meta">Free interactive online utility &middot; Updated 2026-12-15</p>
+      </a>
+    </div>
+    <div class="empty-state" id="emptyState">No matching tools found. Try a different search or category.</div>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 Micro-Tool Directory &middot; <a href="./sitemap.xml" style="color:inherit;">Sitemap</a>
+  </footer>
+
+  <script>
+    (function() {
+      const searchInput = document.getElementById('searchInput');
+      const pills = Array.from(document.querySelectorAll('.cat-pill'));
+      const cards = Array.from(document.querySelectorAll('.tool-card'));
+      const countLabel = document.getElementById('countLabel');
+      const emptyState = document.getElementById('emptyState');
+      let activeCat = 'ALL';
+
+      function filterTools() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        let visible = 0;
+        cards.forEach(function(card) {
+          const cat = card.getAttribute('data-category') || '';
+          const title = card.getAttribute('data-title') || '';
+          const matchCat = activeCat === 'ALL' || cat === activeCat;
+          const matchText = !q || title.includes(q) || cat.toLowerCase().includes(q);
+          const show = matchCat && matchText;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible++;
+        });
+        countLabel.textContent = visible + (visible === 1 ? ' tool available' : ' tools available');
+        emptyState.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      searchInput.addEventListener('input', filterTools);
+      pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          pills.forEach(function(p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          activeCat = pill.getAttribute('data-cat') || 'ALL';
+          filterTools();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
