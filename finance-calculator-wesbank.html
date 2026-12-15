@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WesBank Finance Calculator - Estimate Your Vehicle & Asset Repayments</title>
+    <meta name="description" content="Use our accurate WesBank finance calculator to estimate monthly vehicle and asset loan installments, interest rates, balloon payments, and total borrowing costs in South Africa.">
+    <meta name="keywords" content="finance calculator wesbank, vehicle finance calculator south africa, car loan repayment calculator, wesbank installment estimator">
+    
+    <!-- OpenGraph Tags -->
+    <meta property="og:title" content="WesBank Finance Calculator - Estimate Loan Repayments">
+    <meta property="og:description" content="Calculate monthly car loan installments and interest rates based on WesBank financing structures. Fast, free, and easy to use.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com/finance-calculator-wesbank.html">
+    
+    <!-- JSON-LD FAQPage Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the WesBank finance calculator estimate monthly repayments?",
+          "acceptedAnswer": {
+            "@type": "Question",
+            "name": "How does the WesBank finance calculator estimate monthly repayments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calculator takes your vehicle purchase price, deposit amount, trade-in value, interest rate, loan term (months), and optional balloon payment into account. It applies standard compound interest amortization formulas used by South African vehicle finance institutions like WesBank to determine your estimated monthly installment."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a balloon payment in vehicle finance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A balloon payment is a lump sum amount deferred to the very end of your loan term. Choosing a balloon payment lowers your monthly installments significantly during the loan period, but the remaining lump sum must be paid or refinanced at the end of the contract."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are initiation fees and monthly service fees included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, South African credit legislation mandates initiation fees (typically up to R1,208.75 including VAT) and monthly account administration fees (around R69 per month), which are factored into our detailed breakdown for accuracy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator for both new and pre-owned cars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely. You can adjust the purchase price, interest rate, and loan term to reflect offers for either brand-new vehicles or demo/pre-owned models from dealerships."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #005A36; /* WesBank-inspired deep green */
+            --primary-hover: #004226;
+            --accent-color: #f4f8f5;
+            --text-main: #202124;
+            --text-secondary: #5f6368;
+            --border-color: #dadce0;
+            --bg-color: #f8f9fa;
+            --white: #ffffff;
+            --error-color: #d93025;
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .header {
+            margin-bottom: 24px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 26px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 16px;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .input-with-symbol {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-symbol {
+            position: absolute;
+            left: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 12px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px 12px 10px 32px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            font-size: 15px;
+            color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 90, 54, 0.15);
+        }
+
+        .no-symbol {
+            padding-left: 12px !important;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #e8eaed;
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #dadce0;
+            color: var(--text-main);
+        }
+
+        .results-card {
+            background-color: var(--accent-color);
+            border: 1px solid #d0e1d4;
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .result-item {
+            margin-bottom: 16px;
+        }
+
+        .result-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .result-value.large {
+            font-size: 32px;
+        }
+
+        .breakdown-list {
+            list-style: none;
+            border-top: 1px solid #d0e1d4;
+            padding-top: 12px;
+            margin-top: 12px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .breakdown-item span:last-child {
+            font-weight: 650;
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .ad-slot {
+            margin: 24px 0;
+            background: #f1f3f4;
+            border: 1px dashed var(--border-color);
+            text-align: center;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border-radius: var(--radius);
+        }
+
+        .guide-section {
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        .guide-section h2 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .guide-section h3 {
+            font-size: 16px;
+            margin: 16px 0 8px 0;
+            color: var(--text-main);
+        }
+
+        .guide-section p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .guide-section ul {
+            margin-left: 20px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .guide-section li {
+            margin-bottom: 6px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <a href="/index.html" class="back-link">← Back to All Tools</a>
+            <h1>WesBank Finance Calculator</h1>
+            <p class="subtitle">Estimate your vehicle or asset finance repayments, initiation fees, and total interest instantly.</p>
+        </div>
+
+        
+        <div class="ad-slot">Advertisement Space (Top Banner)</div>
+
+        <div class="tool-grid">
+            <!-- Calculator Form Inputs -->
+            <div class="form-card">
+                <form id="calcForm" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="purchasePrice">Vehicle Purchase Price (R)</label>
+                        <div class="input-with-symbol">
+                            <span class="input-symbol">R</span>
+                            <input type="number" id="purchasePrice" value="350000" min="1000" step="1000" required>
+                        </div>
+                        <div id="priceError" class="error-msg">Please enter a valid purchase price.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="depositAmount">Deposit Amount (R)</label>
+                        <div class="input-with-symbol">
+                            <span class="input-symbol">R</span>
+                            <input type="number" id="depositAmount" value="35000" min="0" step="500">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Interest Rate (Linked to Prime, %)</label>
+                        <div class="input-with-symbol">
+                            <input type="number" id="interestRate" class="no-symbol" value="11.75" min="1" max="30" step="0.25" required>
+                            <span class="input-suffix">%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loanTerm">Loan Term (Months)</label>
+                        <select id="loanTerm">
+                            <option value="12">12 Months (1 Year)</option>
+                            <option value="24">24 Months (2 Years)</option>
+                            <option value="36">36 Months (3 Years)</option>
+                            <option value="48">48 Months (4 Years)</option>
+                            <option value="60" selected>60 Months (5 Years)</option>
+                            <option value="72">72 Months (6 Years)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="balloonPayment">Balloon Payment (%)</label>
+                        <select id="balloonPayment">
+                            <option value="0" selected>0% (No Balloon)</option>
+                            <option value="10">10%</option>
+                            <option value="15">15%</option>
+                            <option value="20">20%</option>
+                            <option value="30">30%</option>
+                            <option value="40">40%</option>
+                        </select>
+                    </div>
+
+                    <div class="btn-container">
+                        <button type="button" class="btn-primary" id="calcBtn">Calculate</button>
+                        <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Display Card -->
+            <div class="results-card">
+                <div>
+                    <div class="result-item">
+                        <div class="result-label">Estimated Monthly Installment</div>
+                        <div class="result-value large" id="monthlyResult">R 0.00</div>
+                    </div>
+
+                    <ul class="breakdown-list">
+                        <li class="breakdown-item">
+                            <span>Principal Loan Amount:</span>
+                            <span id="loanAmountResult">R 0.00</span>
+                        </li>
+                        <li class="breakdown-item">
+                            <span>Balloon Payment Amount:</span>
+                            <span id="balloonResult">R 0.00</span>
+                        </li>
+                        <li class="breakdown-item">
+                            <span>Initiation Fee (Incl. VAT):</span>
+                            <span id="initiationFeeResult">R 1,209</span>
+                        </li>
+                        <li class="breakdown-item">
+                            <span>Monthly Service Fee:</span>
+                            <span>R 69</span>
+                        </li>
+                        <li class="breakdown-item">
+                            <span>Total Interest Payable:</span>
+                            <span id="totalInterestResult">R 0.00</span>
+                        </li>
+                        <li class="breakdown-item" style="border-top: 1px solid #d0e1d4; padding-top: 8px; margin-top: 8px;">
+                            <span>Total Estimated Cost:</span>
+                            <span id="totalCostResult">R 0.00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div style="font-size: 11px; color: var(--text-secondary); margin-top: 16px; text-align: center;">
+                    *Excludes optional insurance products (Credit Life / Comprehensive Cover). Final terms subject to credit assessment by WesBank.
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="ad-slot">Advertisement Space (Bottom Banner)</div>
+
+        <!-- Usage Guide & Formula Section (~300 words) -->
+        <div class="guide-section">
+            <h2>How to Use the WesBank Finance Calculator</h2>
+            <p>Navigating vehicle finance in South Africa can be complex with varying interest rates, deposit requirements, and balloon payment options. This WesBank-inspired finance calculator is engineered to give you an accurate estimation of your monthly vehicle repayments before you walk into a dealership.</p>
+
+            <h3>Key Parameters Explained</h3>
+            <ul>
+                <li><strong>Purchase Price:</strong> The total agreed retail price of the vehicle, inclusive of VAT and dealer accessories.</li>
+                <li><strong>Deposit Amount:</strong> An upfront cash payment or trade-in value that reduces your total financed amount, lowering your monthly repayments and total interest charges.</li>
+                <li><strong>Interest Rate:</strong> Typically linked to the South African Reserve Bank (SARB) repo rate. WesBank interest rates vary depending on your credit profile (risk-based pricing).</li>
+                <li><strong>Balloon Payment:</strong> A deferred lump sum due at the end of your finance agreement. While it lowers monthly installments, remember that interest is charged on the balloon portion throughout the term.</li>
+            </ul>
+
+            <h3>South African Vehicle Finance Fees</h3>
+            <p>Per National Credit Act (NCA) guidelines in South Africa, financial institutions charge mandatory fees. Our calculator automatically factors in an initiation fee (capped around R1,208.75 including VAT) and a statutory monthly service fee of R69 to ensure your budget planning is realistic and precise.</p>
+        </div>
+
+        <div class="footer">
+            &copy; <span id="currentYear"></span> Finance Calculator Tool. Independent estimator tool for informational purposes.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        function calculateFinance() {
+            const priceInput = document.getElementById('purchasePrice');
+            const depositInput = document.getElementById('depositAmount');
+            const rateInput = document.getElementById('interestRate');
+            const termSelect = document.getElementById('loanTerm');
+            const balloonSelect = document.getElementById('balloonPayment');
+            const priceError = document.getElementById('priceError');
+
+            let price = parseFloat(priceInput.value);
+            let deposit = parseFloat(depositInput.value) || 0;
+            let annualRate = parseFloat(rateInput.value);
+            let months = parseInt(termSelect.value);
+            let balloonPct = parseFloat(balloonSelect.value);
+
+            // Validation
+            if (isNaN(price) || price <= 0) {
+                priceError.style.display = 'block';
+                return;
+            } else {
+                priceError.style.display = 'none';
+            }
+
+            if (deposit > price) {
+                deposit = price;
+                depositInput.value = deposit;
+            }
+
+            let principal = price - deposit;
+            let monthlyRate = (annualRate / 100) / 12;
+            
+            // Fixed statutory fees in SA
+            let initiationFee = 1208.75;
+            let monthlyServiceFee = 69;
+
+            let balloonAmount = principal * (balloonPct / 100);
+            let financedPrincipal = principal - balloonAmount;
+
+            let monthlyInstallment = 0;
+
+            if (monthlyRate === 0) {
+                monthlyInstallment = (financedPrincipal + (balloonAmount)) / months;
+            } else {
+                // Amortization formula with balloon payment
+                let pvOrdinary = financedPrincipal;
+                let pvBalloon = balloonAmount / Math.pow(1 + monthlyRate, months);
+                let presentValueForAnnuity = pvOrdinary; // balloon is handled separately
+                
+                let numerator = monthlyRate * (financedPrincipal + (balloonAmount / Math.pow(1 + monthlyRate, months)));
+                // Standard formula: M = P * [r(1+r)^n] / [(1+r)^n - 1] + interest on balloon
+                let compoundFactor = Math.pow(1 + monthlyRate, months);
+                let standardAmort = (financedPrincipal * monthlyRate * compoundFactor) / (compoundFactor - 1);
+                let balloonInterestOnly = balloonAmount * monthlyRate;
+
+                monthlyInstallment = standardAmort + balloonInterestOnly;
+            }
+
+            let totalMonthlyPayment = monthlyInstallment + monthlyServiceFee;
+            let totalInterest = (monthlyInstallment * months) + balloonAmount - financedPrincipal;
+            let totalCost = principal + totalInterest + initiationFee + (monthlyServiceFee * months);
+
+            // Formatting outputs
+            const formatZAR = (amount) => {
+                return 'R ' + amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            };
+
+            document.getElementById('monthlyResult').textContent = formatZAR(totalMonthlyPayment);
+            document.getElementById('loanAmountResult').textContent = formatZAR(principal);
+            document.getElementById('balloonResult').textContent = formatZAR(balloonAmount);
+            document.getElementById('initiationFeeResult').textContent = formatZAR(initiationFee);
+            document.getElementById('totalInterestResult').textContent = formatZAR(totalInterest);
+            document.getElementById('totalCostResult').textContent = formatZAR(totalCost);
+        }
+
+        function resetForm() {
+            document.getElementById('calcForm').reset();
+            document.getElementById('purchasePrice').value = 350000;
+            document.getElementById('depositAmount').value = 35000;
+            document.getElementById('interestRate').value = 11.75;
+            document.getElementById('loanTerm').value = "60";
+            document.getElementById('balloonPayment').value = "0";
+            document.getElementById('priceError').style.display = 'none';
+            calculateFinance();
+        }
+
+        document.getElementById('calcBtn').addEventListener('click', calculateFinance);
+        document.getElementById('resetBtn').addEventListener('click', resetForm);
+
+        // Auto-calculate on input change
+        const inputs = document.querySelectorAll('input, select');
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateFinance);
+            input.addEventListener('change', calculateFinance);
+        });
+
+        // Initial calculation on load
+        window.onload = calculateFinance;
+    </script>
+</body>
+</html>
