@@ -3,34 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finance Calculator Online - Free Compound Interest & Savings Tool</title>
-    <meta name="description" content="Use our free finance calculator online to plan your investments, compound interest growth, and savings goals. Fast, accurate, and easy to use.">
+    <title>Finance Calculator Online - Free Investment, Loan & Savings Estimator</title>
+    <meta name="description" content="Use our free finance calculator online to plan investments, calculate loan payments, and project compound interest growth with instant results and charts.">
     <link rel="canonical" href="https://calculator-5ew.pages.dev/finance-calculator-online.html">
-
+    
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Finance Calculator Online - Free Compound Interest & Savings Tool">
-    <meta property="og:description" content="Calculate your investment growth, future savings, and compound interest effortlessly with our online finance calculator.">
+    <meta property="og:title" content="Finance Calculator Online - Free Investment & Loan Estimator">
+    <meta property="og:description" content="Easily compute compound interest, savings growth, or loan amortizations with this fast online financial planning tool.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://calculator-5ew.pages.dev/finance-calculator-online.html">
+
+    <!-- Schema.org FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does this finance calculator online work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This tool calculates financial growth or payment schedules based on your chosen mode. For investments, it uses compound interest formulas considering principal, monthly contributions, rate, and time. For loans, it calculates fixed periodic payments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between compound interest and simple interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compound interest calculates interest on the initial principal plus all previously accumulated interest, allowing your money to grow exponentially over time. Simple interest is calculated only on the principal amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this calculator for loan planning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Switch the calculation mode to 'Loan / Mortgage' to instantly compute your required monthly payment, total interest paid, and total cost of borrowing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this finance calculator free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Completely free with no registration or download required. All calculations happen instantly in your web browser."
+          }
+        }
+      ]
+    }
+    </script>
 
     <style>
         :root {
             --primary: #1a73e8;
-            --primary-hover: #1557b0;
+            --primary-dark: #1557b0;
             --bg-color: #f8f9fa;
             --card-bg: #ffffff;
             --text-main: #202124;
             --text-secondary: #5f6368;
-            --border-color: #dadce0;
-            --error-color: #d93025;
-            --success-bg: #e8f0fe;
+            --border: #dadce0;
+            --success: #137333;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
         body {
@@ -40,17 +83,12 @@
             padding: 20px;
         }
 
-        .container {
+        .wrapper {
             max-width: 840px;
             margin: 0 auto;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            padding: 30px;
-            margin-bottom: 40px;
         }
 
-        .header {
+        header {
             margin-bottom: 24px;
         }
 
@@ -59,11 +97,12 @@
             color: var(--primary);
             text-decoration: none;
             font-weight: 500;
-            margin-bottom: 16px;
-            font-size: 0.95rem;
+            margin-bottom: 12px;
+            transition: color 0.2s;
         }
 
         .back-link:hover {
+            color: var(--primary-dark);
             text-decoration: underline;
         }
 
@@ -75,175 +114,252 @@
 
         .subtitle {
             color: var(--text-secondary);
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
-        .calc-grid {
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            background: var(--bg-color);
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--card-bg);
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
         }
 
-        @media (max-width: 650px) {
-            .calc-grid {
+        @media (max-width: 600px) {
+            .form-grid {
                 grid-template-columns: 1fr;
-            }
-            .container {
-                padding: 20px;
             }
         }
 
-        .input-group {
-            margin-bottom: 20px;
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 600px) {
+            .form-group.full-width {
+                grid-column: span 1;
+            }
         }
 
         label {
             display: block;
-            font-weight: 500;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
         }
 
-        .input-wrapper {
+        .input-with-symbol {
             position: relative;
             display: flex;
             align-items: center;
         }
 
-        .prefix, .suffix {
+        .symbol {
             position: absolute;
+            left: 12px;
             color: var(--text-secondary);
-            font-size: 0.95rem;
+            font-weight: 500;
         }
 
-        .prefix {
-            left: 14px;
-        }
-
-        .suffix {
-            right: 14px;
-        }
-
-        input {
+        input, select {
             width: 100%;
-            padding: 12px 14px;
-            font-size: 1rem;
-            border: 1px solid var(--border-color);
+            padding: 12px 12px 12px 32px;
+            border: 1px solid var(--border);
             border-radius: 8px;
-            outline: none;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #fff;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        input.has-prefix {
-            padding-left: 32px;
+        input.no-symbol, select {
+            padding-left: 12px;
         }
 
-        input.has-suffix {
-            padding-right: 32px;
-        }
-
-        input:focus {
+        input:focus, select:focus {
+            outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
         }
 
-        .error-msg {
-            color: var(--error-color);
-            font-size: 0.85rem;
-            margin-top: 5px;
-            display: none;
-        }
-
-        .btn-group {
+        .btn-container {
             display: flex;
             gap: 12px;
-            margin-top: 24px;
+            margin-top: 20px;
         }
 
-        button {
-            flex: 1;
+        button.primary-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex: 2;
+        }
+
+        button.primary-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        button.reset-btn {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
             padding: 12px 20px;
             font-size: 1rem;
             font-weight: 600;
-            border: none;
             border-radius: 8px;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: background 0.2s;
+            flex: 1;
         }
 
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
-        }
-
-        .btn-secondary {
-            background-color: #f1f3f4;
-            color: var(--text-secondary);
-        }
-
-        .btn-secondary:hover {
-            background-color: #e8eaed;
-        }
-
-        .results-card {
-            background-color: var(--success-bg);
-            border-radius: 8px;
-            padding: 24px;
-            margin-top: 30px;
-            display: none;
-        }
-
-        .results-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 16px;
+        button.reset-btn:hover {
+            background: var(--bg-color);
             color: var(--text-main);
         }
 
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 1rem;
+        .error-msg {
+            color: #d93025;
+            font-size: 0.8rem;
+            margin-top: 4px;
+            display: none;
         }
 
-        .result-row:last-child {
-            margin-bottom: 0;
-            padding-top: 12px;
-            border-top: 1px solid #cce0ff;
-            font-weight: bold;
-            font-size: 1.15rem;
+        /* Results Section */
+        .results-card {
+            margin-top: 24px;
+            background: linear-gradient(135deg, #f0f4f8 0px, #e9f0fc 100%);
+            border: 1px solid #d2e3fc;
+            display: none;
         }
 
+        .results-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .result-box {
+            background: #fff;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .result-value.primary-color {
+            color: var(--primary);
+        }
+
+        /* Guide Section */
         .guide-section {
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-top: 30px;
+            border: 1px solid var(--border);
         }
 
         .guide-section h2 {
-            font-size: 1.5rem;
-            margin-bottom: 16px;
+            font-size: 1.4rem;
+            margin-bottom: 14px;
+            color: var(--text-main);
         }
 
         .guide-section h3 {
-            font-size: 1.15rem;
-            margin-top: 20px;
-            margin-bottom: 8px;
+            font-size: 1.1rem;
+            margin: 18px 0 8px 0;
+            color: var(--text-main);
         }
 
         .guide-section p {
             color: var(--text-secondary);
             margin-bottom: 12px;
+            font-size: 0.95rem;
         }
 
         .guide-section ul {
             margin-left: 20px;
             color: var(--text-secondary);
             margin-bottom: 16px;
+            font-size: 0.95rem;
         }
 
         .guide-section li {
@@ -252,251 +368,269 @@
 
         footer {
             text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
             margin-top: 40px;
-            padding-bottom: 20px;
+            padding: 20px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
         }
     </style>
-
-    <!-- JSON-LD FAQPage Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How does this finance calculator online work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "This calculator uses standard compound interest formulas to project your investment and savings growth over time, taking into account your initial deposit, regular monthly contributions, and estimated annual interest rate."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is compound interest?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Compound interest is the addition of interest to the principal sum of a loan or deposit, or in other words, interest on principal plus interest earned in previous periods."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I include monthly contributions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes! You can specify an optional regular monthly addition to see how consistent saving accelerates your financial goals."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this finance calculator free to use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our finance calculator online is completely free, runs instantly in your browser, and requires no downloads or registration."
-          }
-        }
-      ]
-    }
-    </script>
 </head>
 <body>
 
-    <div class="container">
-        <div class="header">
+    <div class="wrapper">
+        <header>
             <a href="/index.html" class="back-link">← Back to All Tools</a>
             <h1>Finance Calculator Online</h1>
-            <p class="subtitle">Forecast your investment growth and compound interest accurately.</p>
+            <p class="subtitle">Quickly model your investment growth or calculate loan repayment schedules.</p>
+        </header>
+
+        
+        <div style="background:#eef2f5; border:1px dashed var(--border); padding:12px; text-align:center; color:var(--text-secondary); font-size:0.8rem; margin-bottom:24px; border-radius:8px;">
+            Advertisement Space (Top)
+        </div>
+
+        <main class="card">
+            <div class="mode-selector">
+                <button type="button" class="mode-btn active" id="modeInvestment" onclick="setMode('investment')">Investment & Savings</button>
+                <button type="button" class="mode-btn" id="modeLoan" onclick="setMode('loan')">Loan / Mortgage</button>
+            </div>
+
+            <form id="financeForm" onsubmit="handleCalculate(event)">
+                <div class="form-grid">
+                    
+                    <div class="form-group" id="groupPrincipal">
+                        <label id="labelPrincipal" for="principal">Initial Principal ($)</label>
+                        <div class="input-with-symbol">
+                            <span class="symbol">$</span>
+                            <input type="number" id="principal" value="10000" min="0" step="any" required>
+                        </div>
+                        <div class="error-msg" id="errPrincipal">Please enter a valid amount.</div>
+                    </div>
+
+                    <div class="form-group" id="groupContribution">
+                        <label id="labelContribution" for="contribution">Monthly Contribution ($)</label>
+                        <div class="input-with-symbol">
+                            <span class="symbol">$</span>
+                            <input type="number" id="contribution" value="500" min="0" step="any" required>
+                        </div>
+                        <div class="error-msg" id="errContribution">Please enter a valid contribution.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rate">Annual Interest Rate (%)</label>
+                        <div class="input-with-symbol">
+                            <span class="symbol">%</span>
+                            <input type="number" id="rate" value="7" min="0" max="100" step="0.01" required style="padding-left: 32px;">
+                        </div>
+                        <div class="error-msg" id="errRate">Please enter a rate between 0 and 100.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="labelTime" for="years">Time Period (Years)</label>
+                        <div class="input-with-symbol">
+                            <input type="number" id="years" class="no-symbol" value="10" min="1" max="100" step="1" required>
+                        </div>
+                        <div class="error-msg" id="errYears">Please enter a valid number of years.</div>
+                    </div>
+
+                    <div class="form-group full-width" id="groupCompoundFreq">
+                        <label for="compoundFreq">Compound Frequency</label>
+                        <select id="compoundFreq">
+                            <option value="12">Monthly</option>
+                            <option value="4">Quarterly</option>
+                            <option value="1">Annually</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" class="primary-btn">Calculate Results</button>
+                    <button type="button" class="reset-btn" onclick="resetForm()">Reset</button>
+                </div>
+            </form>
+        </main>
+
+        <div class="card results-card" id="resultsCard">
+            <div class="results-header" id="resultsTitle">Calculation Summary</div>
+            <div class="results-grid">
+                <div class="result-box">
+                    <div class="result-label" id="resLabel1">Total Principal</div>
+                    <div class="result-value" id="resValue1">$0.00</div>
+                </div>
+                <div class="result-box">
+                    <div class="result-label" id="resLabel2">Estimated Interest</div>
+                    <div class="result-value" id="resValue2">$0.00</div>
+                </div>
+                <div class="result-box">
+                    <div class="result-label" id="resLabel3">Final Balance</div>
+                    <div class="result-value primary-color" id="resValue3">$0.00</div>
+                </div>
+            </div>
         </div>
 
         
-        <div style="margin: 20px 0; text-align: center; background: #f1f3f4; padding: 15px; border-radius: 8px; color: #5f6368; font-size: 0.85rem;">Advertisement Slot Top</div>
-
-        <form id="financeForm" novalidate>
-            <div class="calc-grid">
-                <div class="input-group">
-                    <label for="initialAmount">Initial Principal ($)</label>
-                    <div class="input-wrapper">
-                        <span class="prefix">$</span>
-                        <input type="number" id="initialAmount" class="has-prefix" value="5000" min="0" step="any" required>
-                    </div>
-                    <div class="error-msg" id="err-initialAmount">Please enter a valid amount (0 or greater).</div>
-                </div>
-
-                <div class="input-group">
-                    <label for="monthlyContribution">Monthly Contribution ($)</label>
-                    <div class="input-wrapper">
-                        <span class="prefix">$</span>
-                        <input type="number" id="monthlyContribution" class="has-prefix" value="200" min="0" step="any" required>
-                    </div>
-                    <div class="error-msg" id="err-monthlyContribution">Please enter a valid monthly contribution.</div>
-                </div>
-
-                <div class="input-group">
-                    <label for="interestRate">Estimated Annual Interest Rate (%)</label>
-                    <div class="input-wrapper">
-                        <input type="number" id="interestRate" class="has-suffix" value="7" min="0" max="100" step="0.1" required>
-                        <span class="suffix">%</span>
-                    </div>
-                    <div class="error-msg" id="err-interestRate">Please enter an interest rate between 0% and 100%.</div>
-                </div>
-
-                <div class="input-group">
-                    <label for="timeHorizon">Investment Period (Years)</label>
-                    <div class="input-wrapper">
-                        <input type="number" id="timeHorizon" class="has-suffix" value="10" min="1" max="100" step="1" required>
-                        <span class="suffix">Yrs</span>
-                    </div>
-                    <div class="error-msg" id="err-timeHorizon">Please enter a time period between 1 and 100 years.</div>
-                </div>
-            </div>
-
-            <div class="btn-group">
-                <button type="submit" class="btn-primary">Calculate Growth</button>
-                <button type="button" class="btn-secondary" id="resetBtn">Reset</button>
-            </div>
-        </form>
-
-        <div class="results-card" id="resultsCard">
-            <h3>Investment Projection Results</h3>
-            <div class="result-row">
-                <span>Initial Investment:</span>
-                <span id="resInitial">$0.00</span>
-            </div>
-            <div class="result-row">
-                <span>Total Contributions:</span>
-                <span id="resContributions">$0.00</span>
-            </div>
-            <div class="result-row">
-                <span>Total Interest Earned:</span>
-                <span id="resInterest">$0.00</span>
-            </div>
-            <div class="result-row">
-                <span>Future Value:</span>
-                <span id="resTotal">$0.00</span>
-            </div>
+        <div style="background:#eef2f5; border:1px dashed var(--border); padding:12px; text-align:center; color:var(--text-secondary); font-size:0.8rem; margin:24px 0; border-radius:8px;">
+            Advertisement Space (Bottom)
         </div>
 
-        
-        <div style="margin: 25px 0 20px 0; text-align: center; background: #f1f3f4; padding: 15px; border-radius: 8px; color: #5f6368; font-size: 0.85rem;">Advertisement Slot Bottom</div>
-
-        <div class="guide-section">
-            <h2>Mastering Your Money with a Finance Calculator Online</h2>
-            <p>Managing personal finances effectively requires clear foresight into how your savings and investments can grow over time. Whether you are planning for retirement, saving for a down payment on a house, or building an emergency fund, utilizing a reliable finance calculator online is the first step toward smart financial planning.</p>
+        <section class="guide-section">
+            <h2>How to Use the Finance Calculator Online</h2>
+            <p>Welcome to our versatile <strong>finance calculator online</strong>, designed to help everyday savers, investors, and borrowers make intelligent financial choices. Whether you are projecting long-term portfolio returns or evaluating a bank loan, this tool provides clear, immediate computations without complex spreadsheets.</p>
             
-            <h3>The Power of Compound Interest</h3>
-            <p>Compound interest is often called the "eighth wonder of the world." Unlike simple interest, which is calculated solely on the initial principal amount, compound interest earns returns on both your original money and the accumulated interest from preceding periods. Over long time horizons, this compounding effect creates exponential growth.</p>
-            
-            <h3>Key Factors in Your Financial Calculation</h3>
+            <h3>Investment & Savings Mode</h3>
+            <p>When tracking wealth building, compound interest is your best friend. By entering your initial starting balance, regular monthly contributions, expected annual rate of return, and investment timeframe, you can see how minor consistent savings compound into substantial wealth.</p>
             <ul>
-                <li><strong>Initial Principal:</strong> The lump sum of money you start your investment or savings account with.</li>
-                <li><strong>Regular Contributions:</strong> Ongoing monthly deposits that supercharge your portfolio growth through consistent dollar-cost averaging.</li>
-                <li><strong>Annual Rate of Return:</strong> The expected percentage increase on your investments per year. Historical stock market averages tend to hover around 7% to 10% before inflation adjustments.</li>
-                <li><strong>Time Horizon:</strong> The number of years your money remains invested. Time is your greatest asset in wealth generation.</li>
+                <li><strong>Initial Principal:</strong> The starting amount of money you are investing or depositing today.</li>
+                <li><strong>Monthly Contribution:</strong> Additional savings added to the principal each month.</li>
+                <li><strong>Compound Frequency:</strong> How frequently interest is applied (monthly compounding yields slightly higher returns due to compounding frequency).</li>
             </ul>
 
-            <h3>Tips for Financial Success</h3>
-            <p>Start early, automate your monthly savings, and maintain a diversified asset allocation matching your risk tolerance. Use this online tool regularly to update your projections as your income and savings goals evolve.</p>
-        </div>
+            <h3>Loan & Mortgage Mode</h3>
+            <p>Switching to loan mode transforms the calculator into an amortization helper. Enter your borrowed amount as the principal, loan term in years, and annual interest rate to instantly determine your required monthly payments and overall borrowing expenses.</p>
+            
+            <h3>Key Formulas Behind the Tool</h3>
+            <p>For investments with regular contributions, the future value formula incorporates compounding periods: <em>FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]</em>. For loans, standard amortization equations determine fixed periodic payment structures. Use these insights to optimize budgets and meet financial goals.</p>
+        </section>
+
+        <footer>
+            &copy; 2025 Finance Calculator Online. All rights reserved. Built for secure, fast financial planning.
+        </footer>
     </div>
 
-    <footer>
-        &copy; 2025 Finance Calculator Online. All rights reserved. Built for secure, fast financial planning.
-    </footer>
-
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const form = document.getElementById('financeForm');
-            const resetBtn = document.getElementById('resetBtn');
-            const resultsCard = document.getElementById('resultsCard');
+        let currentMode = 'investment';
 
-            function formatCurrency(amount) {
-                return new Intl.NumberFormat('en-US', {
-                    style: 'currency',
-                    currency: 'USD',
-                    maximumFractionDigits: 2
-                }).format(amount);
+        function setMode(mode) {
+            currentMode = mode;
+            const btnInv = document.getElementById('modeInvestment');
+            const btnLoan = document.getElementById('modeLoan');
+            
+            const labelPrincipal = document.getElementById('labelPrincipal');
+            const labelContribution = document.getElementById('labelContribution');
+            const groupContribution = document.getElementById('groupContribution');
+            const groupCompoundFreq = document.getElementById('groupCompoundFreq');
+            const labelTime = document.getElementById('labelTime');
+            
+            if (mode === 'investment') {
+                btnInv.classList.add('active');
+                btnLoan.classList.remove('active');
+                
+                labelPrincipal.innerText = 'Initial Principal ($)';
+                labelContribution.innerText = 'Monthly Contribution ($)';
+                labelTime.innerText = 'Time Period (Years)';
+                groupContribution.style.display = 'block';
+                groupCompoundFreq.style.display = 'block';
+                
+                document.getElementById('principal').value = 10000;
+                document.getElementById('contribution').value = 500;
+                document.getElementById('rate').value = 7;
+                document.getElementById('years').value = 10;
+            } else {
+                btnLoan.classList.add('active');
+                btnInv.classList.remove('active');
+                
+                labelPrincipal.innerText = 'Loan Amount ($)';
+                labelTime.innerText = 'Loan Term (Years)';
+                groupContribution.style.display = 'none';
+                groupCompoundFreq.style.display = 'none';
+                
+                document.getElementById('principal').value = 250000;
+                document.getElementById('rate').value = 5.5;
+                document.getElementById('years').value = 30;
+            }
+            
+            document.getElementById('resultsCard').style.display = 'none';
+        }
+
+        function handleCalculate(event) {
+            event.preventDefault();
+            
+            const principal = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100;
+            const years = parseFloat(document.getElementById('years').value);
+            
+            const resCard = document.getElementById('resultsCard');
+            const resTitle = document.getElementById('resultsTitle');
+            const resLabel1 = document.getElementById('resLabel1');
+            const resLabel2 = document.getElementById('resLabel2');
+            const resLabel3 = document.getElementById('resLabel3');
+            
+            const resValue1 = document.getElementById('resValue1');
+            const resValue2 = document.getElementById('resValue2');
+            const resValue3 = document.getElementById('resValue3');
+
+            if (isNaN(principal) || isNaN(rate) || isNaN(years)) {
+                alert('Please provide valid numbers in all required fields.');
+                return;
             }
 
-            function calculateFinance() {
-                // Clear previous errors
-                document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
-
-                const initialAmount = parseFloat(document.getElementById('initialAmount').value);
-                const monthlyContribution = parseFloat(document.getElementById('monthlyContribution').value);
-                const interestRate = parseFloat(document.getElementById('interestRate').value);
-                const timeHorizon = parseFloat(document.getElementById('timeHorizon').value);
-
-                let isValid = true;
-
-                if (isNaN(initialAmount) || initialAmount < 0) {
-                    document.getElementById('err-initialAmount').style.display = 'block';
-                    isValid = false;
-                }
-                if (isNaN(monthlyContribution) || monthlyContribution < 0) {
-                    document.getElementById('err-monthlyContribution').style.display = 'block';
-                    isValid = false;
-                }
-                if (isNaN(interestRate) || interestRate < 0 || interestRate > 100) {
-                    document.getElementById('err-interestRate').style.display = 'block';
-                    isValid = false;
-                }
-                if (isNaN(timeHorizon) || timeHorizon < 1 || timeHorizon > 100) {
-                    document.getElementById('err-timeHorizon').style.display = 'block';
-                    isValid = false;
-                }
-
-                if (!isValid) {
-                    resultsCard.style.display = 'none';
-                    return;
-                }
-
-                const r = (interestRate / 100) / 12; // Monthly interest rate
-                const n = timeHorizon * 12; // Total months
-
-                // Future Value of Initial Principal: P * (1 + r)^n
-                const fvPrincipal = initialAmount * Math.pow(1 + r, n);
-
-                // Future Value of Series of Monthly Contributions: PMT * [((1 + r)^n - 1) / r]
-                let fvContributions = 0;
-                if (r === 0) {
-                    fvContributions = monthlyContribution * n;
+            if (currentMode === 'investment') {
+                const contribution = parseFloat(document.getElementById('contribution').value) || 0;
+                const n = parseInt(document.getElementById('compoundFreq').value);
+                
+                const totalMonths = years * 12;
+                let futureValue = principal * Math.pow(1 + rate / n, n * years);
+                
+                // Monthly addition calculation factored into compounding
+                const monthlyRate = rate / 12;
+                if (monthlyRate === 0) {
+                    futureValue += contribution * totalMonths;
                 } else {
-                    fvContributions = monthlyContribution * ((Math.pow(1 + r, n) - 1) / r);
+                    futureValue += contribution * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate);
+                }
+                
+                const totalContributions = principal + (contribution * totalMonths);
+                const totalInterest = futureValue - totalContributions;
+
+                resTitle.innerText = 'Investment Growth Summary';
+                resLabel1.innerText = 'Total Invested';
+                resLabel2.innerText = 'Estimated Interest';
+                resLabel3.innerText = 'Ending Balance';
+
+                resValue1.innerText = formatCurrency(totalContributions);
+                resValue2.innerText = formatCurrency(totalInterest);
+                resValue3.innerText = formatCurrency(futureValue);
+
+            } else {
+                // Loan amortization logic
+                const monthlyRate = rate / 12;
+                const totalPayments = years * 12;
+                
+                let monthlyPayment = 0;
+                if (monthlyRate === 0) {
+                    monthlyPayment = principal / totalPayments;
+                } else {
+                    monthlyPayment = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) / (Math.pow(1 + monthlyRate, totalPayments) - 1);
                 }
 
-                const totalFutureValue = fvPrincipal + fvContributions;
-                const totalContributionsSum = monthlyContribution * n;
-                const totalInterestEarned = totalFutureValue - initialAmount - totalContributionsSum;
+                const totalPaymentAmount = monthlyPayment * totalPayments;
+                const totalInterestPaid = totalPaymentAmount - principal;
 
-                // Populate results
-                document.getElementById('resInitial').textContent = formatCurrency(initialAmount);
-                document.getElementById('resContributions').textContent = formatCurrency(totalContributionsSum);
-                document.getElementById('resInterest').textContent = formatCurrency(totalInterestEarned);
-                document.getElementById('resTotal').textContent = formatCurrency(totalFutureValue);
+                resTitle.innerText = 'Loan Payment Summary';
+                resLabel1.innerText = 'Loan Principal';
+                resLabel2.innerText = 'Total Interest';
+                resLabel3.innerText = 'Monthly Payment';
 
-                resultsCard.style.display = 'block';
+                resValue1.innerText = formatCurrency(principal);
+                resValue2.innerText = formatCurrency(totalInterestPaid);
+                resValue3.innerText = formatCurrency(monthlyPayment);
             }
 
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                calculateFinance();
-            });
+            resCard.style.display = 'block';
+            resCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
 
-            resetBtn.addEventListener('click', () => {
-                form.reset();
-                document.getElementById('initialAmount').value = 5000;
-                document.getElementById('monthlyContribution').value = 200;
-                document.getElementById('interestRate').value = 7;
-                document.getElementById('timeHorizon').value = 10;
-                document.querySelectorAll('.error-msg').forEach(el => el.style.display = 'none');
-                resultsCard.style.display = 'none';
-            });
+        function resetForm() {
+            document.getElementById('financeForm').reset();
+            document.getElementById('resultsCard').style.display = 'none';
+            setMode(currentMode);
+        }
 
-            // Auto calculate on load with defaults
-            calculateFinance();
-        });
+        function formatCurrency(amount) {
+            return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
     </script>
 </body>
 </html>
